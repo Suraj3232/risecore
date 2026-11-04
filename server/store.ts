@@ -1,10 +1,16 @@
 import fs from 'fs';
 import path from 'path';
-import { Product, Order, NewsletterSubscriber, ContactSubmission, Review } from '../src/types';
+import { Product, Order, NewsletterSubscriber, ContactSubmission, Review, StoreSettings } from '../src/types';
 import { INITIAL_PRODUCTS } from '../src/data/products';
 
 const DATA_DIR = path.resolve(process.cwd(), 'server', 'data');
 const DB_FILE = path.join(DATA_DIR, 'store.json');
+
+const DEFAULT_SETTINGS: StoreSettings = {
+  standardShippingFee: 49,
+  freeShippingThreshold: 499,
+  isShippingConfigured: true,
+};
 
 interface DatabaseSchema {
   products: Product[];
@@ -12,10 +18,12 @@ interface DatabaseSchema {
   subscribers: NewsletterSubscriber[];
   contactSubmissions: ContactSubmission[];
   reviews: Review[];
+  settings?: StoreSettings;
 }
 
 const DEFAULT_DB: DatabaseSchema = {
   products: INITIAL_PRODUCTS,
+  settings: DEFAULT_SETTINGS,
   orders: [
     {
       id: 'ord_demo_101',
@@ -249,6 +257,17 @@ class Store {
   // Reviews
   getReviews(): Review[] {
     return this.data.reviews;
+  }
+
+  // Settings
+  getSettings(): StoreSettings {
+    return this.data.settings || DEFAULT_SETTINGS;
+  }
+
+  updateSettings(updates: Partial<StoreSettings>): StoreSettings {
+    this.data.settings = { ...this.getSettings(), ...updates };
+    this.save(this.data);
+    return this.data.settings;
   }
 }
 

@@ -31,7 +31,7 @@ export const ProductPurchaseCard: React.FC = () => {
             Ready for your next journey?
           </h2>
           <p className="text-base sm:text-lg text-muted mt-3">
-            Order your RiseCore phone stand directly with free pan-India shipping.
+            Order your RiseCore phone stand directly at our official ₹199 price.
           </p>
         </div>
 
@@ -71,7 +71,7 @@ export const ProductPurchaseCard: React.FC = () => {
                   ₹{product.price}
                 </span>
                 <span className="text-xs text-muted">
-                  Inclusive of all taxes & free express shipping
+                  Inclusive of all taxes • Shipping calculated at checkout (Free on ₹499+)
                 </span>
               </div>
 

@@ -169,7 +169,7 @@ export const Navbar: React.FC = () => {
               to="/product/risecore-travel-stand"
               className="w-full flex items-center justify-center gap-2 bg-dark text-white py-3.5 rounded-xl font-medium shadow-sm hover:bg-black transition-all"
             >
-              Shop RiseCore — ₹999
+              Shop RiseCore — ₹199
             </Link>
           </div>
         </div>

@@ -145,7 +145,7 @@ export const ProductPage: React.FC = () => {
                     ₹{product.price}
                   </span>
                   <span className="text-xs text-muted block mt-0.5">
-                    Includes GST + Free Express Shipping across India
+                    Includes GST • Shipping calculated at checkout (Free on orders ₹499+)
                   </span>
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">

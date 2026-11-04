@@ -92,7 +92,7 @@ export const CartDrawer: React.FC = () => {
                   onClick={closeCart}
                   className="inline-flex items-center gap-2 bg-dark text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-black transition-all"
                 >
-                  Shop RiseCore — ₹999
+                  Shop RiseCore — ₹199
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>

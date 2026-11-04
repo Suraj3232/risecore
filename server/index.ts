@@ -51,8 +51,19 @@ const requireAdmin = (req: AuthRequest, res: Response, next: NextFunction): void
 };
 
 // --------------------------------------------------------------------------
-// 1. PRODUCTS API
+// 1. PRODUCTS & SETTINGS API
 // --------------------------------------------------------------------------
+
+// GET store settings (public)
+app.get('/api/settings', (_req: Request, res: Response) => {
+  res.json(store.getSettings());
+});
+
+// Update store settings (admin only)
+app.patch('/api/admin/settings', requireAdmin, (req: Request, res: Response) => {
+  const updated = store.updateSettings(req.body);
+  res.json(updated);
+});
 
 // GET all active products (public)
 app.get('/api/products', (_req: Request, res: Response) => {
@@ -112,17 +123,56 @@ app.delete('/api/products/:id', requireAdmin, (req: Request, res: Response) => {
 
 // Place a new order (COD or init for online payment)
 app.post('/api/orders', (req: Request, res: Response) => {
-  const { customer, items, subtotal, shipping, discount, total, paymentMethod } = req.body;
+  const { customer, items, paymentMethod } = req.body;
 
   if (!customer || !customer.fullName || !customer.phone || !customer.address) {
     res.status(400).json({ message: 'Incomplete customer details.' });
     return;
   }
 
-  if (!items || !items.length) {
+  if (!items || !Array.isArray(items) || items.length === 0) {
     res.status(400).json({ message: 'Cart items cannot be empty.' });
     return;
   }
+
+  // Authoritative Backend Price Calculation in Paise (safe integer arithmetic)
+  // Never trust client-sent prices or totals!
+  let subtotalPaise = 0;
+  const verifiedItems: Order['items'] = [];
+
+  for (const item of items) {
+    const product = store.getProductById(item.productId);
+    if (!product || !product.active) {
+      res.status(400).json({ message: `Product '${item.productName || item.productId}' is not available.` });
+      return;
+    }
+
+    const qty = Math.max(1, Math.floor(Number(item.quantity) || 1));
+    if (product.stock < qty) {
+      res.status(400).json({ message: `Insufficient stock for ${product.name}. Available: ${product.stock}` });
+      return;
+    }
+
+    const unitPricePaise = Math.round(product.price * 100); // e.g. 19900 paise for ₹199
+    const lineTotalPaise = unitPricePaise * qty;
+    subtotalPaise += lineTotalPaise;
+
+    verifiedItems.push({
+      productId: product.id,
+      productName: product.name,
+      price: product.price, // authoritative price from database
+      quantity: qty,
+      imageUrl: product.images[0]?.url || item.imageUrl || '',
+    });
+  }
+
+  // Shipping calculation from authoritative store settings
+  const settings = store.getSettings();
+  const freeThresholdPaise = Math.round(settings.freeShippingThreshold * 100);
+  const standardShippingPaise = Math.round(settings.standardShippingFee * 100);
+  const shippingPaise = subtotalPaise >= freeThresholdPaise ? 0 : standardShippingPaise;
+  const discountPaise = 0;
+  const totalPaise = subtotalPaise + shippingPaise - discountPaise;
 
   const orderNumber = `RC-${Math.floor(100000 + Math.random() * 900000)}`;
   const orderId = `ord_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
@@ -131,13 +181,14 @@ app.post('/api/orders', (req: Request, res: Response) => {
     id: orderId,
     orderNumber,
     customer,
-    items,
-    subtotal: Number(subtotal),
-    shipping: Number(shipping),
-    discount: Number(discount || 0),
-    total: Number(total),
+    items: verifiedItems,
+    subtotal: subtotalPaise / 100,
+    shipping: shippingPaise / 100,
+    discount: discountPaise / 100,
+    total: totalPaise / 100,
+    totalPaise: totalPaise,
     paymentMethod,
-    paymentStatus: paymentMethod === 'cod' ? 'pending' : 'pending',
+    paymentStatus: 'pending',
     orderStatus: paymentMethod === 'cod' ? 'confirmed' : 'pending',
     createdAt: new Date().toISOString(),
   };
@@ -179,45 +230,68 @@ app.patch('/api/orders/:id/status', requireAdmin, (req: Request, res: Response) 
 // Create Razorpay Order
 app.post('/api/payment/create-order', async (req: Request, res: Response) => {
   try {
-    const { amount, receipt } = req.body; // amount in INR
-    const amountInPaise = Math.round(Number(amount) * 100);
+    const { orderId, amount, receipt } = req.body;
 
-    // If production Razorpay credentials exist, invoke official API
-    if (IS_PRODUCTION_RAZORPAY) {
-      const basicAuth = Buffer.from(`${RAZORPAY_KEY_ID}:${RAZORPAY_KEY_SECRET}`).toString('base64');
-      const response = await fetch('https://api.razorpay.com/v1/orders', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Basic ${basicAuth}`,
-        },
-        body: JSON.stringify({
-          amount: amountInPaise,
-          currency: 'INR',
-          receipt: receipt || `rc_rcpt_${Date.now()}`,
-          payment_capture: 1,
-        }),
-      });
+    // Secure Amount Calculation:
+    // If orderId is provided, look up authoritative total in paise from database!
+    let amountInPaise: number;
+    let verifiedReceipt = receipt;
 
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error?.description || 'Razorpay order creation failed');
+    if (orderId) {
+      const order = store.getOrderById(orderId);
+      if (!order) {
+        res.status(404).json({ message: 'Referenced order not found' });
+        return;
       }
-
-      const rzpOrder = await response.json();
-      res.json({
-        id: rzpOrder.id,
-        currency: rzpOrder.currency,
-        amount: rzpOrder.amount,
-        keyId: RAZORPAY_KEY_ID,
-        isTestMode: false,
-      });
+      amountInPaise = order.totalPaise || Math.round(order.total * 100);
+      verifiedReceipt = order.orderNumber || receipt || `rc_${order.id}`;
+    } else if (amount) {
+      amountInPaise = Math.round(Number(amount) * 100);
+      verifiedReceipt = receipt || `rc_rcpt_${Date.now()}`;
+    } else {
+      res.status(400).json({ message: 'orderId or amount required' });
       return;
     }
 
+    // If production Razorpay credentials exist and are not demo placeholders, invoke official API
+    if (IS_PRODUCTION_RAZORPAY && !RAZORPAY_KEY_ID.includes('demo')) {
+      try {
+        const basicAuth = Buffer.from(`${RAZORPAY_KEY_ID}:${RAZORPAY_KEY_SECRET}`).toString('base64');
+        const response = await fetch('https://api.razorpay.com/v1/orders', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Basic ${basicAuth}`,
+          },
+          body: JSON.stringify({
+            amount: amountInPaise,
+            currency: 'INR',
+            receipt: verifiedReceipt,
+            payment_capture: 1,
+          }),
+        });
+
+        if (response.ok) {
+          const rzpOrder = await response.json();
+          res.json({
+            id: rzpOrder.id,
+            currency: rzpOrder.currency,
+            amount: rzpOrder.amount,
+            keyId: RAZORPAY_KEY_ID,
+            isTestMode: false,
+          });
+          return;
+        } else {
+          console.warn('[Razorpay] Gateway returned non-200, activating safe test mode checkout.');
+        }
+      } catch (fetchErr) {
+        console.warn('[Razorpay] Network connection error, activating safe test mode checkout.');
+      }
+    }
+
     // SAFE TEST MODE FALLBACK:
-    // When live credentials are not provided, generate a simulated Razorpay order ID.
-    // This allows the full checkout flow to be tested end-to-end safely.
+    // When live credentials are not provided or demo keys are used,
+    // generate a simulated Razorpay order ID with the verified amount in paise.
     const mockRzpOrderId = `order_test_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
     res.json({
       id: mockRzpOrderId,

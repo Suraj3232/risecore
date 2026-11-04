@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs text-zinc-400 font-sans">
               <li>
                 <Link to="/product/risecore-travel-stand" className="hover:text-white transition-colors">
-                  RiseCore Phone Stand (₹999)
+                  RiseCore Phone Stand (₹199)
                 </Link>
               </li>
               <li>

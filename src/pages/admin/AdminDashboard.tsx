@@ -18,18 +18,23 @@ import {
   Search,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { Order, Product, NewsletterSubscriber, ContactSubmission } from '../../types';
+import { Order, Product, NewsletterSubscriber, ContactSubmission, StoreSettings } from '../../types';
 import { INITIAL_PRODUCTS } from '../../data/products';
 
 export const AdminDashboard: React.FC = () => {
   const { user, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
 
-  const [activeTab, setActiveTab] = useState<'orders' | 'products' | 'subscribers' | 'contacts'>('orders');
+  const [activeTab, setActiveTab] = useState<'orders' | 'products' | 'subscribers' | 'contacts' | 'settings'>('orders');
   const [orders, setOrders] = useState<Order[]>([]);
   const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
   const [subscribers, setSubscribers] = useState<NewsletterSubscriber[]>([]);
   const [contacts, setContacts] = useState<ContactSubmission[]>([]);
+  const [settings, setSettings] = useState<StoreSettings>({
+    standardShippingFee: 49,
+    freeShippingThreshold: 499,
+    isShippingConfigured: true,
+  });
   const [loading, setLoading] = useState(true);
 
   // Status Filter for Orders
@@ -45,7 +50,7 @@ export const AdminDashboard: React.FC = () => {
   const [newProductForm, setNewProductForm] = useState({
     name: '',
     tagline: '',
-    price: 999,
+    price: 199,
     stock: 50,
     category: 'accessories' as Product['category'],
     description: '',
@@ -87,10 +92,36 @@ export const AdminDashboard: React.FC = () => {
       if (contRes && contRes.ok) {
         setContacts(await contRes.json());
       }
+
+      // Fetch Store & Shipping Settings
+      const setRes = await fetch('/api/settings').catch(() => null);
+      if (setRes && setRes.ok) {
+        setSettings(await setRes.json());
+      }
     } catch (err) {
       console.error('Error fetching admin data', err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleSaveSettings = async () => {
+    try {
+      const res = await fetch('/api/admin/settings', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${user?.token || 'mock_jwt_token_admin_2026'}`,
+        },
+        body: JSON.stringify(settings),
+      });
+      if (res.ok) {
+        const updated = await res.json();
+        setSettings(updated);
+        alert('Shipping and store settings saved successfully!');
+      }
+    } catch (err) {
+      alert('Failed to save settings');
     }
   };
 
@@ -299,6 +330,14 @@ export const AdminDashboard: React.FC = () => {
             }`}
           >
             Inquiries ({contacts.length})
+          </button>
+          <button
+            onClick={() => setActiveTab('settings')}
+            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+              activeTab === 'settings' ? 'bg-dark text-white' : 'bg-surface text-muted hover:text-dark'
+            }`}
+          >
+            Store & Shipping Settings
           </button>
         </div>
 
@@ -509,6 +548,77 @@ export const AdminDashboard: React.FC = () => {
                   <p className="text-muted leading-relaxed">{c.message}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 5: STORE & SHIPPING SETTINGS */}
+        {activeTab === 'settings' && (
+          <div className="bg-surface rounded-3xl border border-border p-6 sm:p-8 shadow-subtle space-y-6 max-w-2xl">
+            <div>
+              <h2 className="text-lg font-bold text-dark font-sans">
+                Store & Shipping Configuration
+              </h2>
+              <p className="text-xs text-muted mt-1 font-mono">
+                Configure delivery rates, free shipping thresholds, and verify live product pricing.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <div className="p-4 rounded-2xl bg-surface-elevated border border-border space-y-2">
+                <span className="text-xs font-mono font-semibold text-dark uppercase block">
+                  Authoritative RiseCore Selling Price
+                </span>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-2xl font-extrabold font-mono text-dark">
+                    ₹{products.find((p) => p.id === 'risecore-phone-stand')?.price || 199}
+                  </span>
+                  <span className="text-xs text-emerald-600 font-mono font-medium">
+                    (Official ₹199 per unit)
+                  </span>
+                </div>
+                <p className="text-[11px] text-muted">
+                  To adjust this price, visit the Products tab and click "Edit Price & Stock".
+                </p>
+              </div>
+
+              <div>
+                <label className="text-xs font-mono text-muted block mb-1">
+                  STANDARD SHIPPING CHARGE (₹)
+                </label>
+                <input
+                  type="number"
+                  value={settings.standardShippingFee}
+                  onChange={(e) => setSettings({ ...settings, standardShippingFee: Number(e.target.value) })}
+                  className="w-full px-4 py-2.5 bg-surface-elevated rounded-xl border border-border text-sm font-mono text-dark focus:outline-none focus:border-dark"
+                />
+                <span className="text-[10px] text-muted font-mono mt-0.5 block">
+                  Applied to orders below the free-shipping threshold.
+                </span>
+              </div>
+
+              <div>
+                <label className="text-xs font-mono text-muted block mb-1">
+                  FREE SHIPPING THRESHOLD (₹)
+                </label>
+                <input
+                  type="number"
+                  value={settings.freeShippingThreshold}
+                  onChange={(e) => setSettings({ ...settings, freeShippingThreshold: Number(e.target.value) })}
+                  className="w-full px-4 py-2.5 bg-surface-elevated rounded-xl border border-border text-sm font-mono text-dark focus:outline-none focus:border-dark"
+                />
+                <span className="text-[10px] text-muted font-mono mt-0.5 block">
+                  Cart subtotals equal to or greater than this unlock complimentary delivery.
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleSaveSettings}
+                className="w-full py-3 bg-dark text-white rounded-xl text-xs font-semibold hover:bg-black transition-colors shadow-sm"
+              >
+                Save Shipping Settings
+              </button>
             </div>
           </div>
         )}

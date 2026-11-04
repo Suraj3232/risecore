@@ -36,7 +36,7 @@ export const ShippingReturnsPage: React.FC = () => {
 
             <div className="text-xs sm:text-sm text-muted leading-relaxed space-y-3 pt-2">
               <p>
-                <strong>Free Express Shipping:</strong> We offer 100% complimentary express shipping across all serviceable Indian PIN codes on all RiseCore stand orders (orders of ₹999 or more). For accessory orders below ₹999, a flat shipping charge of ₹99 applies.
+                <strong>Express Shipping & Free Delivery:</strong> We offer complimentary express delivery across all serviceable Indian PIN codes on orders of ₹499 or more (3 or more RiseCore stands). For individual unit orders below ₹499, a standard delivery fee of ₹49 applies (configurable in store settings).
               </p>
               <p>
                 <strong>Dispatch Timeline:</strong> Orders placed before 2:00 PM IST on working days are packed and dispatched within 24 hours from our fulfillment centers in Bhiwandi (Maharashtra) and Hosur (Tamil Nadu).

@@ -109,7 +109,7 @@ export const AboutPage: React.FC = () => {
             to="/product/risecore-travel-stand"
             className="inline-flex items-center gap-2 bg-dark text-white px-8 py-4 rounded-full text-sm font-semibold hover:bg-black transition-all shadow-premium"
           >
-            <span>Experience RiseCore — ₹999</span>
+            <span>Experience RiseCore — ₹199</span>
             <ArrowRight className="w-4 h-4 text-accent" />
           </Link>
         </div>

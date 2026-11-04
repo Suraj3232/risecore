@@ -17,9 +17,9 @@ export const AnnouncementBar: React.FC = () => {
           </span>
           <span className="text-zinc-300 hidden sm:inline">•</span>
           <p className="text-zinc-200 font-normal">
-            Meet RiseCore — Your Sleeper Bus Travel Companion.
+            Meet RiseCore — Sleeper Bus Phone Stand at ₹199.
             <span className="text-zinc-400 ml-1.5 hidden md:inline">
-              Free Express Delivery across India on all orders.
+              Express Delivery across India • Free on orders ₹499+.
             </span>
           </p>
           <Link

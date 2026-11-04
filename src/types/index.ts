@@ -75,6 +75,13 @@ export interface Order {
   razorpayPaymentId?: string;
   createdAt: string;
   trackingNumber?: string;
+  totalPaise?: number;
+}
+
+export interface StoreSettings {
+  standardShippingFee: number;
+  freeShippingThreshold: number;
+  isShippingConfigured: boolean;
 }
 
 export interface Review {

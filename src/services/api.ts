@@ -1,9 +1,37 @@
-import { Product, Order, CustomerDetails } from '../types';
+import { Product, Order, CustomerDetails, StoreSettings } from '../types';
 import { INITIAL_PRODUCTS } from '../data/products';
 
 const API_BASE = '/api';
 
 export const apiService = {
+  // Store Settings (Shipping, etc.)
+  async getSettings(): Promise<StoreSettings> {
+    try {
+      const res = await fetch(`${API_BASE}/settings`);
+      if (!res.ok) throw new Error('Failed to fetch settings');
+      return await res.json();
+    } catch {
+      return {
+        standardShippingFee: 49,
+        freeShippingThreshold: 499,
+        isShippingConfigured: true,
+      };
+    }
+  },
+
+  async updateSettings(settings: Partial<StoreSettings>, token: string): Promise<StoreSettings> {
+    const res = await fetch(`${API_BASE}/admin/settings`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(settings),
+    });
+    if (!res.ok) throw new Error('Failed to update store settings');
+    return await res.json();
+  },
+
   // Products
   async getProducts(): Promise<Product[]> {
     try {
@@ -57,7 +85,7 @@ export const apiService = {
   },
 
   // Razorpay
-  async createRazorpayOrder(amount: number, receiptId: string): Promise<{
+  async createRazorpayOrder(amount: number, receiptId: string, orderId?: string): Promise<{
     id: string;
     currency: string;
     amount: number;
@@ -67,7 +95,7 @@ export const apiService = {
     const res = await fetch(`${API_BASE}/payment/create-order`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ amount, receipt: receiptId }),
+      body: JSON.stringify({ amount, receipt: receiptId, orderId }),
     });
 
     if (!res.ok) {

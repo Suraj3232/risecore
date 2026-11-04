@@ -23,6 +23,29 @@
     
     <!-- Razorpay Checkout Script for Online Payments -->
     <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+
+    <!-- Product Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": "RiseCore Travel Phone Stand",
+      "image": "https://risecore.in/images/products/risecore-main.svg",
+      "description": "Adjustable travel phone stand designed specifically for sleeper bus passengers in India. Snap-on AC vent mounting, ~15 degree tilt, and 360 degree swivel.",
+      "brand": {
+        "@type": "Brand",
+        "name": "RiseCore"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://risecore.in/product/risecore-travel-stand",
+        "priceCurrency": "INR",
+        "price": "199",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition"
+      }
+    }
+    </script>
   </head>
   <body class="bg-background text-body antialiased selection:bg-accent selection:text-dark">
     <div id="root"></div>

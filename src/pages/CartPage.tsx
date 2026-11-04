@@ -37,7 +37,7 @@ export const CartPage: React.FC = () => {
             to="/product/risecore-travel-stand"
             className="inline-flex items-center gap-2 bg-dark text-white px-8 py-3.5 rounded-full text-sm font-semibold hover:bg-black transition-all shadow-premium"
           >
-            <span>Shop RiseCore — ₹999</span>
+            <span>Shop RiseCore — ₹199</span>
             <ArrowRight className="w-4 h-4 text-accent" />
           </Link>
         </div>
@@ -174,7 +174,7 @@ export const CartPage: React.FC = () => {
             <div className="space-y-2 pt-2 border-t border-border text-xs text-muted">
               <div className="flex items-center gap-2">
                 <Truck className="w-4 h-4 text-emerald-600" />
-                <span>Free Express Shipping across India</span>
+                <span>Express Shipping across India (Free on ₹499+)</span>
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />

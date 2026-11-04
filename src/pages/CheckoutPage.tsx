@@ -129,8 +129,8 @@ export const CheckoutPage: React.FC = () => {
         return;
       }
 
-      // Online Payment via Razorpay
-      const rzpOrder = await apiService.createRazorpayOrder(total, createdOrder.id);
+      // Online Payment via Razorpay (amount verified by backend order record)
+      const rzpOrder = await apiService.createRazorpayOrder(createdOrder.total, createdOrder.id, createdOrder.id);
 
       // Check if Razorpay JS SDK is loaded and we are in test mode or live mode
       if (window.Razorpay && !rzpOrder.isTestMode) {
@@ -290,7 +290,9 @@ export const CheckoutPage: React.FC = () => {
                   </span>
                   <span>Shipping Address (India)</span>
                 </h2>
-                <span className="text-xs font-mono text-emerald-700 font-semibold">Free Express Shipping</span>
+                <span className="text-xs font-mono text-emerald-700 font-semibold">
+                  {shipping === 0 ? 'Free Express Shipping (Unlocked)' : 'Standard Express Shipping'}
+                </span>
               </div>
 
               <div>

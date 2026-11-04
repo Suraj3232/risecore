@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Product, CartItem } from '../types';
+import { Product, CartItem, StoreSettings } from '../types';
+import { INITIAL_PRODUCTS } from '../data/products';
+import { apiService } from '../services/api';
 
 interface CartContextType {
   items: CartItem[];
@@ -14,6 +16,7 @@ interface CartContextType {
   itemCount: number;
   subtotal: number;
   shipping: number;
+  standardShippingFee: number;
   freeShippingThreshold: number;
   total: number;
 }
@@ -21,20 +24,53 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 const CART_STORAGE_KEY = 'risecore_cart_v1';
-const FREE_SHIPPING_THRESHOLD = 999;
-const STANDARD_SHIPPING_FEE = 99;
+const DEFAULT_FREE_SHIPPING_THRESHOLD = 499; // Configurable free shipping threshold (e.g. 3+ units at ₹199)
+const DEFAULT_STANDARD_SHIPPING_FEE = 49; // Configurable standard delivery fee
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [shippingSettings, setShippingSettings] = useState<StoreSettings>({
+    standardShippingFee: DEFAULT_STANDARD_SHIPPING_FEE,
+    freeShippingThreshold: DEFAULT_FREE_SHIPPING_THRESHOLD,
+    isShippingConfigured: true,
+  });
+
   const [items, setItems] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : [];
+      if (!saved) return [];
+      const parsed: CartItem[] = JSON.parse(saved);
+      // Synchronize with authoritative product prices to invalidate any stale localStorage prices
+      return parsed.map((item) => {
+        const latestProd = INITIAL_PRODUCTS.find((p) => p.id === item.product.id);
+        if (latestProd) {
+          return {
+            ...item,
+            product: {
+              ...item.product,
+              price: latestProd.price,
+              originalPrice: latestProd.originalPrice,
+            },
+          };
+        }
+        return item;
+      });
     } catch {
       return [];
     }
   });
 
   const [isCartOpen, setIsCartOpen] = useState(false);
+
+  // Fetch live store settings on mount
+  useEffect(() => {
+    apiService.getSettings().then((settings) => {
+      if (settings) {
+        setShippingSettings(settings);
+      }
+    }).catch(() => {
+      // Use fallback defaults
+    });
+  }, []);
 
   useEffect(() => {
     try {
@@ -45,17 +81,22 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [items]);
 
   const addToCart = (product: Product, quantity = 1, selectedColor?: string) => {
+    // Ensure product price is authoritative ₹199 for RiseCore stand
+    const latestProd = INITIAL_PRODUCTS.find((p) => p.id === product.id) || product;
+    const resolvedProduct = { ...product, price: latestProd.price };
+
     setItems((prev) => {
-      const existingIndex = prev.findIndex((item) => item.product.id === product.id);
+      const existingIndex = prev.findIndex((item) => item.product.id === resolvedProduct.id);
       if (existingIndex > -1) {
         const next = [...prev];
         next[existingIndex] = {
           ...next[existingIndex],
           quantity: next[existingIndex].quantity + quantity,
+          product: resolvedProduct,
         };
         return next;
       }
-      return [...prev, { product, quantity, selectedColor }];
+      return [...prev, { product: resolvedProduct, quantity, selectedColor }];
     });
     setIsCartOpen(true);
   };
@@ -85,9 +126,26 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const toggleCart = () => setIsCartOpen((prev) => !prev);
 
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD || items.length === 0 ? 0 : STANDARD_SHIPPING_FEE;
-  const total = subtotal + shipping;
+
+  // Safe Integer Calculations in Paise
+  const subtotalPaise = items.reduce((sum, item) => {
+    const unitPaise = Math.round(item.product.price * 100);
+    return sum + unitPaise * item.quantity;
+  }, 0);
+
+  const freeThresholdPaise = Math.round(shippingSettings.freeShippingThreshold * 100);
+  const standardFeePaise = Math.round(shippingSettings.standardShippingFee * 100);
+
+  const shippingPaise =
+    subtotalPaise >= freeThresholdPaise || items.length === 0
+      ? 0
+      : standardFeePaise;
+
+  const totalPaise = subtotalPaise + shippingPaise;
+
+  const subtotal = subtotalPaise / 100;
+  const shipping = shippingPaise / 100;
+  const total = totalPaise / 100;
 
   return (
     <CartContext.Provider
@@ -104,7 +162,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         itemCount,
         subtotal,
         shipping,
-        freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
+        standardShippingFee: shippingSettings.standardShippingFee,
+        freeShippingThreshold: shippingSettings.freeShippingThreshold,
         total,
       }}
     >
@@ -120,4 +179,3 @@ export const useCart = () => {
   }
   return context;
 };
-
