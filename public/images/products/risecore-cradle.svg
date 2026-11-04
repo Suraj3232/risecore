@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#141416"/>
+  <!-- Open-Bracket Phone Cradle Details -->
+  <g transform="translate(400, 300)">
+    <!-- Backplate Outline -->
+    <rect x="-140" y="-120" width="280" height="240" rx="16" fill="#1A1A20" stroke="#3D3D4B" stroke-width="2"/>
+    
+    <!-- Phone outline in dotted teal -->
+    <rect x="-115" y="-170" width="230" height="340" rx="20" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="6 4" fill="none" opacity="0.4"/>
+    <text x="0" y="-140" fill="#38BDF8" font-size="11" font-family="'JetBrains Mono', monospace" text-anchor="middle">DEVICE WIDTH: 62mm — 88mm</text>
+
+    <!-- Side Brackets with Silicone Pads -->
+    <g transform="translate(-155, -60)">
+      <rect x="0" y="0" width="25" height="120" rx="6" fill="#25252E" stroke="#484857" stroke-width="2"/>
+      <rect x="18" y="10" width="6" height="100" rx="3" fill="#C8FF00"/>
+    </g>
+
+    <g transform="translate(130, -60)">
+      <rect x="0" y="0" width="25" height="120" rx="6" fill="#25252E" stroke="#484857" stroke-width="2"/>
+      <rect x="1" y="10" width="6" height="100" rx="3" fill="#C8FF00"/>
+    </g>
+
+    <!-- Bottom Cradle Support with uninhibited Cable Port Cutout -->
+    <g transform="translate(-90, 115)">
+      <rect x="0" y="0" width="60" height="25" rx="5" fill="#25252E" stroke="#484857" stroke-width="2"/>
+      <rect x="5" y="0" width="50" height="5" fill="#C8FF00"/>
+    </g>
+    <g transform="translate(30, 115)">
+      <rect x="0" y="0" width="60" height="25" rx="5" fill="#25252E" stroke="#484857" stroke-width="2"/>
+      <rect x="5" y="0" width="50" height="5" fill="#C8FF00"/>
+    </g>
+
+    <text x="0" y="160" fill="#C8FF00" font-size="12" font-family="'JetBrains Mono', monospace" font-weight="600" text-anchor="middle">OPEN CHARGING ACCESS</text>
+  </g>
+</svg>
+

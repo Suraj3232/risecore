@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#141416"/>
+  <!-- Bundle Presentation -->
+  <g transform="translate(400, 300)">
+    <!-- Stand on Left -->
+    <g transform="translate(-160, -30) scale(0.7)">
+      <rect x="-80" y="-120" width="160" height="240" rx="16" fill="#1E1E24" stroke="#3D3D48" stroke-width="2"/>
+      <rect x="-60" y="-100" width="120" height="200" rx="10" fill="#131317"/>
+      <circle cx="0" cy="0" r="14" fill="#C8FF00"/>
+      <text x="0" y="80" fill="#888899" font-size="14" font-family="'JetBrains Mono', monospace" text-anchor="middle">RISECORE STAND</text>
+    </g>
+
+    <!-- Case on Center-Right -->
+    <g transform="translate(130, -30) scale(0.75)">
+      <rect x="-140" y="-100" width="280" height="200" rx="30" fill="#18181D" stroke="#373744" stroke-width="2"/>
+      <line x1="-90" y1="-30" x2="90" y2="-30" stroke="#25252E" stroke-width="6" stroke-linecap="round"/>
+      <line x1="-90" y1="20" x2="90" y2="20" stroke="#25252E" stroke-width="6" stroke-linecap="round"/>
+      <rect x="-20" y="-20" width="40" height="40" rx="8" fill="#121215" stroke="#C8FF00" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="4" fill="#C8FF00"/>
+      <text x="0" y="70" fill="#888899" font-size="14" font-family="'JetBrains Mono', monospace" text-anchor="middle">HARD EVA CASE</text>
+    </g>
+
+    <!-- Coiled 2M Braided Cable at Bottom -->
+    <g transform="translate(0, 160)">
+      <ellipse cx="0" cy="0" rx="180" ry="40" stroke="#2D2D38" stroke-width="8" fill="none"/>
+      <ellipse cx="0" cy="0" rx="170" ry="32" stroke="#C8FF00" stroke-width="2" stroke-dasharray="8 6" fill="none"/>
+      <!-- USB-C Connectors -->
+      <g transform="translate(-160, 0)">
+        <rect x="-20" y="-8" width="40" height="16" rx="4" fill="#1C1C22" stroke="#525263" stroke-width="1.5"/>
+        <rect x="20" y="-5" width="12" height="10" rx="2" fill="#8E8E9F"/>
+      </g>
+      <g transform="translate(160, 0)">
+        <rect x="-20" y="-8" width="40" height="16" rx="4" fill="#1C1C22" stroke="#525263" stroke-width="1.5"/>
+        <rect x="-32" y="-5" width="12" height="10" rx="2" fill="#8E8E9F"/>
+      </g>
+      <text x="0" y="45" fill="#FFFFFF" font-size="12" font-family="'JetBrains Mono', monospace" text-anchor="middle">2.0M FAST CHARGE 60W BRAIDED CABLE</text>
+    </g>
+  </g>
+</svg>
+

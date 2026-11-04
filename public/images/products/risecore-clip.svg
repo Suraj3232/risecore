@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#141416"/>
+  <!-- Macro view of Snap-on Mounting Clip -->
+  <g transform="translate(400, 300)">
+    <!-- Clamping Jaws -->
+    <path d="M-140 -80 L60 -80 Q100 -80 120 -40 L140 20 Q120 80 60 80 L-140 80" fill="#1B1B20" stroke="#3E3E4B" stroke-width="3"/>
+    
+    <!-- Silicone Gripping Ribs (Upper) -->
+    <g fill="#C8FF00">
+      <rect x="-120" y="-60" width="30" height="15" rx="3"/>
+      <rect x="-70" y="-60" width="30" height="15" rx="3"/>
+      <rect x="-20" y="-60" width="30" height="15" rx="3"/>
+      <rect x="30" y="-60" width="30" height="15" rx="3"/>
+    </g>
+
+    <!-- Vent Slat Cross Section clamped -->
+    <rect x="-130" y="-20" width="200" height="40" rx="8" fill="#2D2D36" stroke="#525263" stroke-width="2"/>
+    <text x="-30" y="6" fill="#A1A1AA" font-size="12" font-family="'JetBrains Mono', monospace" text-anchor="middle">AC VENT SLAT (12 - 28mm)</text>
+
+    <!-- Silicone Gripping Ribs (Lower) -->
+    <g fill="#C8FF00">
+      <rect x="-120" y="45" width="30" height="15" rx="3"/>
+      <rect x="-70" y="45" width="30" height="15" rx="3"/>
+      <rect x="-20" y="45" width="30" height="15" rx="3"/>
+      <rect x="30" y="45" width="30" height="15" rx="3"/>
+    </g>
+
+    <!-- Release Trigger Lever -->
+    <rect x="130" y="-25" width="55" height="50" rx="10" fill="#272730" stroke="#5C5C6E" stroke-width="2"/>
+    <line x1="145" y1="-10" x2="170" y2="-10" stroke="#C8FF00" stroke-width="3" stroke-linecap="round"/>
+    <line x1="145" y1="0" x2="170" y2="0" stroke="#C8FF00" stroke-width="3" stroke-linecap="round"/>
+    <line x1="145" y1="10" x2="170" y2="10" stroke="#C8FF00" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
+

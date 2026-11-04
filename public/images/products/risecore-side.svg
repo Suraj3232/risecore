@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#141416"/>
+  
+  <g transform="translate(180, 280)">
+    <!-- AC Vent Slat Reference -->
+    <rect x="-60" y="-80" width="16" height="160" rx="4" fill="#25252D" stroke="#3E3E4B" stroke-width="2"/>
+    <text x="-52" y="110" fill="#71717A" font-size="10" font-family="'JetBrains Mono', monospace" text-anchor="middle" transform="rotate(-90 -52 110)">VENT SLAT</text>
+
+    <!-- Snap-on Clamp -->
+    <path d="M-44 -20 L-10 -20 Q0 -20 5 -10 L15 10 Q20 20 10 20 L-44 20" fill="#1E1E24" stroke="#4F4F5E" stroke-width="2"/>
+    <rect x="-44" y="-14" width="28" height="6" fill="#C8FF00"/>
+    <rect x="-44" y="8" width="28" height="6" fill="#C8FF00"/>
+
+    <!-- Tapered Arm -->
+    <path d="M 15 0 L 160 20 L 160 -10 L 15 -10 Z" fill="#262630" stroke="#3D3D4B" stroke-width="2"/>
+    
+    <!-- Ball Joint Sphere -->
+    <circle cx="175" cy="5" r="18" fill="#1C1C22" stroke="#C8FF00" stroke-width="2"/>
+    
+    <!-- Collar -->
+    <rect x="185" y="-15" width="16" height="40" rx="4" fill="#2E2E38" stroke="#4B4B5B" stroke-width="1.5"/>
+
+    <!-- Cradle Profile tilted at 15 degrees -->
+    <g transform="translate(210, 5) rotate(-15)">
+      <!-- Back spine -->
+      <rect x="0" y="-120" width="16" height="240" rx="6" fill="#1F1F26" stroke="#484857" stroke-width="2"/>
+      
+      <!-- Top Hook -->
+      <path d="M 0 -120 L 35 -120 L 35 -100 L 16 -100" fill="#2E2E38" stroke="#484857" stroke-width="2"/>
+      
+      <!-- Bottom Lip -->
+      <path d="M 0 120 L 35 120 L 35 95 L 16 95" fill="#2E2E38" stroke="#484857" stroke-width="2"/>
+
+      <!-- Mounted Phone Phantom Silhouette -->
+      <rect x="18" y="-115" width="14" height="230" rx="6" fill="#38BDF8" opacity="0.3" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 4"/>
+      
+      <!-- Silicone contact layer -->
+      <rect x="12" y="-95" width="4" height="190" fill="#C8FF00"/>
+    </g>
+
+    <!-- 15 Degree Angle Arc and Label -->
+    <path d="M 230 -120 A 180 180 0 0 1 258 -105" stroke="#C8FF00" stroke-width="2" stroke-dasharray="4 2" fill="none"/>
+    <text x="275" y="-110" fill="#C8FF00" font-size="14" font-family="'JetBrains Mono', monospace" font-weight="700">~15° TILT</text>
+    <text x="275" y="-90" fill="#9CA3AF" font-size="11" font-family="sans-serif">Reclined Eye-Line Optimization</text>
+  </g>
+</svg>
+
