@@ -39,10 +39,14 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const saved = localStorage.getItem(CART_STORAGE_KEY);
       if (!saved) return [];
       const parsed: CartItem[] = JSON.parse(saved);
-      // Synchronize with authoritative product prices to invalidate any stale localStorage prices
-      return parsed.map((item) => {
-        const latestProd = INITIAL_PRODUCTS.find((p) => p.id === item.product.id);
-        if (latestProd) {
+      // Synchronize with authoritative active product prices & strip inactive products
+      return parsed
+        .filter((item) => {
+          const latestProd = INITIAL_PRODUCTS.find((p) => p.id === item.product.id);
+          return latestProd ? latestProd.active : false;
+        })
+        .map((item) => {
+          const latestProd = INITIAL_PRODUCTS.find((p) => p.id === item.product.id)!;
           return {
             ...item,
             product: {
@@ -51,9 +55,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
               originalPrice: latestProd.originalPrice,
             },
           };
-        }
-        return item;
-      });
+        });
     } catch {
       return [];
     }
@@ -81,9 +83,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [items]);
 
   const addToCart = (product: Product, quantity = 1, selectedColor?: string) => {
-    // Ensure product price is authoritative (₹349 for RiseCore stand)
-    const latestProd = INITIAL_PRODUCTS.find((p) => p.id === product.id) || product;
-    const resolvedProduct = { ...product, price: latestProd.price };
+    // Only allow active catalog products to be added to cart
+    const latestProd = INITIAL_PRODUCTS.find((p) => p.id === product.id);
+    if (latestProd && !latestProd.active) return;
+    if (!product.active) return;
+    const resolvedProd = latestProd || product;
+    const resolvedProduct = { ...product, price: resolvedProd.price };
 
     setItems((prev) => {
       const existingIndex = prev.findIndex((item) => item.product.id === resolvedProduct.id);

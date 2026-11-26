@@ -5,7 +5,7 @@ import { useCart } from '../../context/CartContext';
 import { INITIAL_PRODUCTS } from '../../data/products';
 
 export const ProductPurchaseCard: React.FC = () => {
-  const product = INITIAL_PRODUCTS[0];
+  const product = INITIAL_PRODUCTS.find((p) => p.active) || INITIAL_PRODUCTS[0];
   const [quantity, setQuantity] = useState(1);
   const [selectedColor, setSelectedColor] = useState('Matte Stealth Black');
   const { addToCart } = useCart();

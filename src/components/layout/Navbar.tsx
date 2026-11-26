@@ -193,7 +193,7 @@ export const Navbar: React.FC = () => {
                 <Search className="w-5 h-5 text-muted absolute left-3.5 top-3.5" />
                 <input
                   type="text"
-                  placeholder="Search products, travel accessories, compatibility..."
+                  placeholder="Search RiseCore stand, specs, compatibility..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   autoFocus
@@ -204,24 +204,24 @@ export const Navbar: React.FC = () => {
                 <span className="font-medium text-dark">Suggested:</span>
                 <button
                   type="button"
-                  onClick={() => setSearchQuery('Sleeper Bus Stand')}
+                  onClick={() => setSearchQuery('Sleeper Bus')}
                   className="px-2.5 py-1 bg-surface-elevated rounded-full border border-border hover:border-dark text-dark"
                 >
                   Sleeper Bus Stand
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSearchQuery('Compatibility')}
+                  onClick={() => setSearchQuery('AC Vent')}
                   className="px-2.5 py-1 bg-surface-elevated rounded-full border border-border hover:border-dark text-dark"
                 >
-                  Vent Compatibility
+                  AC Vent Mount
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSearchQuery('Travel Case')}
+                  onClick={() => setSearchQuery('Phone Stand')}
                   className="px-2.5 py-1 bg-surface-elevated rounded-full border border-border hover:border-dark text-dark"
                 >
-                  Travel Case
+                  RiseCore Phone Stand
                 </button>
               </div>
             </form>

@@ -1,13 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { ShoppingBag, Eye, Check, X, ArrowRight, Zap, Filter, Truck } from 'lucide-react';
+import { ShoppingBag, Eye, X, Truck } from 'lucide-react';
 import { INITIAL_PRODUCTS } from '../data/products';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
+import { apiService } from '../services/api';
+
+const CATEGORY_LABELS: { id: Product['category']; label: string }[] = [
+  { id: 'stands', label: 'Phone Stands' },
+  { id: 'accessories', label: 'Cases & Clips' },
+  { id: 'bundles', label: 'Voyager Bundles' },
+];
 
 export const ShopPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
+  const [products, setProducts] = useState<Product[]>(() =>
+    INITIAL_PRODUCTS.filter((p) => p.active)
+  );
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
@@ -15,9 +25,35 @@ export const ShopPage: React.FC = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    apiService
+      .getProducts()
+      .then((liveProducts) => {
+        const activeOnly = liveProducts.filter((p) => p.active);
+        if (activeOnly.length > 0) {
+          setProducts(activeOnly);
+        }
+      })
+      .catch(() => {
+        // Keep active initial products fallback
+      });
   }, []);
 
-  const filteredProducts = INITIAL_PRODUCTS.filter((product) => {
+  useEffect(() => {
+    setSearchQuery(searchParams.get('q') || '');
+  }, [searchParams]);
+
+  const activeProducts = products.filter((p) => p.active);
+
+  const nonEmptyCategories = CATEGORY_LABELS.filter((tab) =>
+    activeProducts.some((p) => p.category === tab.id)
+  );
+
+  const categoryTabs =
+    nonEmptyCategories.length > 1
+      ? [{ id: 'all', label: 'All Products' }, ...nonEmptyCategories]
+      : [{ id: 'all', label: 'All Products' }];
+
+  const filteredProducts = activeProducts.filter((product) => {
     const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
     const matchesSearch =
       product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -32,25 +68,20 @@ export const ShopPage: React.FC = () => {
         {/* Header */}
         <div className="max-w-3xl mb-12">
           <p className="text-xs font-mono font-semibold uppercase tracking-wider text-muted mb-2">
-            RISECORE HARDWARE & GEAR
+            RISECORE HARDWARE
           </p>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-dark font-sans tracking-tight">
-            Travel Phone Stands & Gear
+            RiseCore Travel Phone Stand
           </h1>
           <p className="text-sm sm:text-base text-muted mt-3">
-            Designed for commuters, weekend travelers, and long-distance road trips.
+            Designed for commuters, weekend travelers, and long-distance sleeper bus journeys.
           </p>
         </div>
 
-        {/* Filters and Search Bar */}
+        {/* Filters and Product Count Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-border mb-10">
           <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0">
-            {[
-              { id: 'all', label: 'All Products' },
-              { id: 'stands', label: 'Phone Stands' },
-              { id: 'accessories', label: 'Cases & Clips' },
-              { id: 'bundles', label: 'Voyager Bundles' },
-            ].map((tab) => (
+            {categoryTabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setSelectedCategory(tab.id)}
@@ -63,14 +94,39 @@ export const ShopPage: React.FC = () => {
                 {tab.label}
               </button>
             ))}
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="px-3 py-2 rounded-xl text-xs font-mono text-muted hover:text-dark border border-border bg-surface"
+              >
+                Clear search: "{searchQuery}" ×
+              </button>
+            )}
           </div>
 
           <div className="text-xs font-mono text-muted">
-            Showing {filteredProducts.length} items
+            Showing {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'}
           </div>
         </div>
 
         {/* Product Cards Grid */}
+        {filteredProducts.length === 0 ? (
+          <div className="bg-surface rounded-3xl p-10 border border-border text-center max-w-lg mx-auto">
+            <p className="text-sm font-semibold text-dark">No available products matched "{searchQuery}".</p>
+            <p className="text-xs text-muted mt-1 mb-5">
+              Our flagship RiseCore Travel Phone Stand is in stock with Free Delivery.
+            </p>
+            <button
+              onClick={() => {
+                setSearchQuery('');
+                setSelectedCategory('all');
+              }}
+              className="bg-dark text-white px-5 py-2.5 rounded-xl text-xs font-semibold hover:bg-black transition-colors"
+            >
+              Show Available Product
+            </button>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProducts.map((product) => (
             <div
@@ -151,6 +207,7 @@ export const ShopPage: React.FC = () => {
             </div>
           ))}
         </div>
+        )}
       </div>
 
       {/* Quick View Modal */}

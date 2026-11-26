@@ -6,7 +6,7 @@ import { INITIAL_PRODUCTS } from '../../data/products';
 
 export const Hero: React.FC = () => {
   const { addToCart } = useCart();
-  const primaryProduct = INITIAL_PRODUCTS[0];
+  const primaryProduct = INITIAL_PRODUCTS.find((p) => p.active) || INITIAL_PRODUCTS[0];
 
   return (
     <section className="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-28 border-b border-border">

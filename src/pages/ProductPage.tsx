@@ -17,15 +17,34 @@ import {
 import { useCart } from '../context/CartContext';
 import { INITIAL_PRODUCTS } from '../data/products';
 import { Product3DViewer } from '../components/product/Product3DViewer';
-import { FAQS } from '../data/faqs';
+import { apiService } from '../services/api';
+import { Product } from '../types';
 
 export const ProductPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const { addToCart } = useCart();
 
-  // Lookup product or fallback to main RiseCore stand
-  const product = INITIAL_PRODUCTS.find((p) => p.slug === slug) || INITIAL_PRODUCTS[0];
+  const [activeProducts, setActiveProducts] = useState<Product[]>(() =>
+    INITIAL_PRODUCTS.filter((p) => p.active)
+  );
+
+  useEffect(() => {
+    apiService
+      .getProducts()
+      .then((liveProducts) => {
+        const activeOnly = liveProducts.filter((p) => p.active);
+        if (activeOnly.length > 0) {
+          setActiveProducts(activeOnly);
+        }
+      })
+      .catch(() => {
+        // Keep active initial products fallback
+      });
+  }, []);
+
+  // Lookup active product or fallback to main active RiseCore stand
+  const product = activeProducts.find((p) => p.slug === slug) || activeProducts[0];
 
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
@@ -60,7 +79,7 @@ export const ProductPage: React.FC = () => {
     setTimeout(() => setCopiedLink(false), 2000);
   };
 
-  const relatedProducts = INITIAL_PRODUCTS.filter((p) => p.id !== product.id);
+  const relatedProducts = activeProducts.filter((p) => p.id !== product.id);
 
   return (
     <main className="py-10 bg-background min-h-screen">

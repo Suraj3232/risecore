@@ -3,7 +3,7 @@ import { ZoomIn, X, ChevronLeft, ChevronRight, Layers } from 'lucide-react';
 import { INITIAL_PRODUCTS } from '../../data/products';
 
 export const ProductShowcase: React.FC = () => {
-  const product = INITIAL_PRODUCTS[0];
+  const product = INITIAL_PRODUCTS.find((p) => p.active) || INITIAL_PRODUCTS[0];
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
 

@@ -30,7 +30,7 @@ export const CartPage: React.FC = () => {
             Your Cart is Empty
           </h1>
           <p className="text-sm text-muted mt-2 mb-8 leading-relaxed">
-            You haven't added any RiseCore stands or travel accessories yet. Ready to experience hands-free sleeper bus comfort?
+            You haven't added the RiseCore Travel Phone Stand to your cart yet. Ready to experience hands-free sleeper bus comfort?
           </p>
           <Link
             to="/product/risecore-travel-stand"

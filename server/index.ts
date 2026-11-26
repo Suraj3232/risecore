@@ -76,10 +76,10 @@ app.get('/api/admin/products', requireAdmin, (_req: Request, res: Response) => {
   res.json(store.getProducts());
 });
 
-// GET single product by slug or id
+// GET single active product by slug or id (public)
 app.get('/api/products/:slug', (req: Request, res: Response) => {
   const product = store.getProductById(req.params.slug);
-  if (!product) {
+  if (!product || !product.active) {
     res.status(404).json({ message: 'Product not found' });
     return;
   }

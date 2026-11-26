@@ -116,7 +116,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPrice: 349,
     stock: 80,
     category: 'accessories',
-    active: true,
+    active: false,
     featured: false,
     images: [
       {
@@ -162,8 +162,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPrice: 1299,
     stock: 25,
     category: 'bundles',
-    active: true,
-    featured: true,
+    active: false,
+    featured: false,
     images: [
       {
         id: 'img-bundle-main',

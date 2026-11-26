@@ -171,6 +171,27 @@ export const AdminDashboard: React.FC = () => {
     }
   };
 
+  // Toggle Product Active / Hidden visibility for storefront
+  const handleToggleProductActive = async (product: Product) => {
+    try {
+      const nextActive = !product.active;
+      const res = await fetch(`/api/products/${product.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${user?.token || 'mock_jwt_token_admin_2026'}`,
+        },
+        body: JSON.stringify({ active: nextActive }),
+      });
+      if (res.ok) {
+        const updated = await res.json();
+        setProducts((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+      }
+    } catch (err) {
+      alert('Failed to update product visibility');
+    }
+  };
+
   // Add Product
   const handleCreateProduct = async () => {
     try {
@@ -461,9 +482,14 @@ export const AdminDashboard: React.FC = () => {
         {activeTab === 'products' && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-dark font-sans">
-                Active Catalog Inventory
-              </h2>
+              <div>
+                <h2 className="text-lg font-bold text-dark font-sans">
+                  Catalog Inventory
+                </h2>
+                <p className="text-xs font-mono text-muted mt-0.5">
+                  {products.filter((p) => p.active).length} active on storefront • {products.filter((p) => !p.active).length} hidden
+                </p>
+              </div>
               <button
                 onClick={() => setIsAddProductOpen(true)}
                 className="inline-flex items-center gap-1.5 bg-dark text-white px-4 py-2 rounded-xl text-xs font-semibold hover:bg-black transition-colors"
@@ -475,9 +501,23 @@ export const AdminDashboard: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {products.map((p) => (
-                <div key={p.id} className="bg-surface rounded-2xl p-6 border border-border shadow-subtle space-y-4">
-                  <div className="bg-dark rounded-xl p-4 aspect-[4/3] flex items-center justify-center">
+                <div
+                  key={p.id}
+                  className={`bg-surface rounded-2xl p-6 border shadow-subtle space-y-4 ${
+                    p.active ? 'border-border' : 'border-border/60 opacity-85'
+                  }`}
+                >
+                  <div className="relative bg-dark rounded-xl p-4 aspect-[4/3] flex items-center justify-center">
                     <img src={p.images[0]?.url} alt={p.name} className="w-full h-full object-contain" />
+                    <span
+                      className={`absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase ${
+                        p.active
+                          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                          : 'bg-zinc-700/80 text-zinc-300 border border-zinc-600'
+                      }`}
+                    >
+                      {p.active ? 'Active' : 'Hidden'}
+                    </span>
                   </div>
 
                   <div>
@@ -499,13 +539,25 @@ export const AdminDashboard: React.FC = () => {
                     </div>
                   </div>
 
-                  <button
-                    onClick={() => setEditingProduct(p)}
-                    className="w-full py-2 bg-surface-elevated border border-border rounded-xl text-xs font-semibold text-dark hover:bg-black/5 transition-colors flex items-center justify-center gap-1.5"
-                  >
-                    <Edit2 className="w-3.5 h-3.5" />
-                    <span>Edit Price & Stock</span>
-                  </button>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      onClick={() => setEditingProduct(p)}
+                      className="py-2 bg-surface-elevated border border-border rounded-xl text-xs font-semibold text-dark hover:bg-black/5 transition-colors flex items-center justify-center gap-1.5"
+                    >
+                      <Edit2 className="w-3.5 h-3.5" />
+                      <span>Edit</span>
+                    </button>
+                    <button
+                      onClick={() => handleToggleProductActive(p)}
+                      className={`py-2 rounded-xl text-xs font-semibold border transition-colors ${
+                        p.active
+                          ? 'bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100'
+                          : 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100'
+                      }`}
+                    >
+                      {p.active ? 'Hide' : 'Activate'}
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -713,6 +765,21 @@ export const AdminDashboard: React.FC = () => {
                 onChange={(e) => setEditingProduct({ ...editingProduct, stock: Number(e.target.value) })}
                 className="w-full px-3 py-2 bg-surface-elevated rounded-xl border border-border text-sm font-mono"
               />
+            </div>
+
+            <div className="flex items-center justify-between pt-1">
+              <span className="text-xs font-mono text-muted">STOREFRONT VISIBILITY</span>
+              <button
+                type="button"
+                onClick={() => setEditingProduct({ ...editingProduct, active: !editingProduct.active })}
+                className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors ${
+                  editingProduct.active
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                    : 'bg-zinc-100 border-border text-muted'
+                }`}
+              >
+                {editingProduct.active ? 'Active (Visible)' : 'Hidden (Admin Only)'}
+              </button>
             </div>
 
             <div className="pt-4 flex gap-2">

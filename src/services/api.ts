@@ -37,10 +37,11 @@ export const apiService = {
     try {
       const res = await fetch(`${API_BASE}/products`);
       if (!res.ok) throw new Error('Failed to fetch products');
-      return await res.json();
+      const data: Product[] = await res.json();
+      return data.filter((p) => p.active);
     } catch {
-      // Fallback to initial products if backend is cold/mock
-      return INITIAL_PRODUCTS;
+      // Fallback to active initial products if backend is cold/mock
+      return INITIAL_PRODUCTS.filter((p) => p.active);
     }
   },
 
@@ -48,9 +49,10 @@ export const apiService = {
     try {
       const res = await fetch(`${API_BASE}/products/${slug}`);
       if (!res.ok) throw new Error('Product not found');
-      return await res.json();
+      const prod: Product = await res.json();
+      return prod.active ? prod : undefined;
     } catch {
-      return INITIAL_PRODUCTS.find((p) => p.slug === slug);
+      return INITIAL_PRODUCTS.find((p) => p.active && p.slug === slug);
     }
   },
 
