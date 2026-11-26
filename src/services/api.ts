@@ -12,8 +12,8 @@ export const apiService = {
       return await res.json();
     } catch {
       return {
-        standardShippingFee: 49,
-        freeShippingThreshold: 499,
+        standardShippingFee: 0,
+        freeShippingThreshold: 0,
         isShippingConfigured: true,
       };
     }

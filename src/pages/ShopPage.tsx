@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { ShoppingBag, Eye, Check, X, ArrowRight, Zap, Filter } from 'lucide-react';
+import { ShoppingBag, Eye, Check, X, ArrowRight, Zap, Filter, Truck } from 'lucide-react';
 import { INITIAL_PRODUCTS } from '../data/products';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
@@ -125,7 +125,8 @@ export const ShopPage: React.FC = () => {
                   <span className="text-xl font-extrabold text-dark font-mono">
                     ₹{product.price}
                   </span>
-                  <span className="text-[11px] text-emerald-600 block font-mono">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 ml-2 align-middle">
+                    <Truck className="w-3 h-3" />
                     Free Delivery
                   </span>
                 </div>
@@ -179,9 +180,15 @@ export const ShopPage: React.FC = () => {
                 <h3 className="text-xl font-bold text-dark font-sans">
                   {quickViewProduct.name}
                 </h3>
-                <p className="text-2xl font-bold font-mono text-dark">
-                  ₹{quickViewProduct.price}
-                </p>
+                <div className="flex items-center gap-2.5">
+                  <p className="text-2xl font-bold font-mono text-dark">
+                    ₹{quickViewProduct.price}
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                    <Truck className="w-3 h-3" />
+                    Free Delivery
+                  </span>
+                </div>
                 <p className="text-xs text-muted leading-relaxed">
                   {quickViewProduct.description}
                 </p>

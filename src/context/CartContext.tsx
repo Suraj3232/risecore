@@ -24,8 +24,8 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 const CART_STORAGE_KEY = 'risecore_cart_v1';
-const DEFAULT_FREE_SHIPPING_THRESHOLD = 499; // Configurable free shipping threshold (e.g. 3+ units at ₹199)
-const DEFAULT_STANDARD_SHIPPING_FEE = 49; // Configurable standard delivery fee
+const DEFAULT_FREE_SHIPPING_THRESHOLD = 0; // Free shipping included across all orders
+const DEFAULT_STANDARD_SHIPPING_FEE = 0; // No shipping fee charged
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [shippingSettings, setShippingSettings] = useState<StoreSettings>({
@@ -81,7 +81,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [items]);
 
   const addToCart = (product: Product, quantity = 1, selectedColor?: string) => {
-    // Ensure product price is authoritative ₹199 for RiseCore stand
+    // Ensure product price is authoritative (₹349 for RiseCore stand)
     const latestProd = INITIAL_PRODUCTS.find((p) => p.id === product.id) || product;
     const resolvedProduct = { ...product, price: latestProd.price };
 
@@ -135,9 +135,14 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const freeThresholdPaise = Math.round(shippingSettings.freeShippingThreshold * 100);
   const standardFeePaise = Math.round(shippingSettings.standardShippingFee * 100);
+  const isStandFreeShipping =
+    items.length > 0 && items.every((item) => item.product.id === 'risecore-phone-stand');
 
   const shippingPaise =
-    subtotalPaise >= freeThresholdPaise || items.length === 0
+    isStandFreeShipping ||
+    items.length === 0 ||
+    standardFeePaise <= 0 ||
+    subtotalPaise >= freeThresholdPaise
       ? 0
       : standardFeePaise;
 

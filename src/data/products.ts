@@ -7,8 +7,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'RiseCore Travel Phone Stand',
     tagline: 'Precision-engineered hands-free comfort for sleeper bus journeys.',
     description: 'Designed specifically to solve one of the most frustrating problems on Indian sleeper buses: holding your smartphone for 8 to 14 hours. RiseCore attaches securely near compatible sleeper berth AC vent mounting points, giving you an ergonomic, vibration-damped viewing angle for movies, shows, and reading.',
-    price: 199,
-    originalPrice: 199, // Official selling price of ₹199 per unit
+    price: 349,
+    originalPrice: 349, // Official selling price of ₹349 per unit (Free Delivery included)
     stock: 45,
     category: 'stands',
     active: true,

@@ -74,15 +74,15 @@ export const OrderConfirmationPage: React.FC = () => {
       {
         productId: 'risecore-phone-stand',
         productName: 'RiseCore Travel Phone Stand',
-        price: 199,
+        price: 349,
         quantity: 1,
         imageUrl: '/images/products/risecore-main.svg',
       },
     ],
-    subtotal: 199,
-    shipping: 49,
+    subtotal: 349,
+    shipping: 0,
     discount: 0,
-    total: 248,
+    total: 349,
     paymentMethod: 'cod',
     paymentStatus: 'pending',
     orderStatus: 'confirmed',
@@ -229,6 +229,9 @@ export const OrderConfirmationPage: React.FC = () => {
               </div>
               <div className="text-muted">
                 Shipping: <span className="font-mono text-emerald-600 font-semibold">{displayOrder.shipping === 0 ? 'FREE' : `₹${displayOrder.shipping}`}</span>
+              </div>
+              <div className="text-muted">
+                Packaging & Handling: <span className="font-mono text-dark font-medium">INCLUDED</span>
               </div>
               <div className="text-base font-extrabold text-dark pt-2 border-t border-border">
                 Total Paid: <span className="font-mono">₹{displayOrder.total}</span>

@@ -20,8 +20,12 @@ export const CartDrawer: React.FC = () => {
 
   if (!isCartOpen) return null;
 
-  const freeShippingProgress = Math.min(100, (subtotal / freeShippingThreshold) * 100);
-  const amountNeededForFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
+  const freeShippingProgress =
+    freeShippingThreshold <= 0
+      ? 100
+      : Math.min(100, (subtotal / freeShippingThreshold) * 100);
+  const amountNeededForFreeShipping =
+    freeShippingThreshold <= 0 ? 0 : Math.max(0, freeShippingThreshold - subtotal);
 
   const handleCheckout = () => {
     closeCart();
@@ -65,7 +69,7 @@ export const CartDrawer: React.FC = () => {
             ) : (
               <p className="text-emerald-700 font-medium flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
-                Unlocked: Free Express Delivery across India
+                Free Express Delivery across India — Included
               </p>
             )}
             <div className="w-full bg-zinc-200 h-1.5 rounded-full mt-2 overflow-hidden">
@@ -92,7 +96,7 @@ export const CartDrawer: React.FC = () => {
                   onClick={closeCart}
                   className="inline-flex items-center gap-2 bg-dark text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-black transition-all"
                 >
-                  Shop RiseCore — ₹199
+                  Shop RiseCore — ₹349
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -173,6 +177,10 @@ export const CartDrawer: React.FC = () => {
                   <span className="font-mono text-dark font-medium">
                     {shipping === 0 ? <span className="text-emerald-600 font-semibold">FREE</span> : `₹${shipping}`}
                   </span>
+                </div>
+                <div className="flex justify-between text-muted">
+                  <span>Packaging & Handling</span>
+                  <span className="font-mono text-dark font-medium">INCLUDED</span>
                 </div>
                 <div className="flex justify-between text-base font-bold text-dark pt-2 border-t border-border">
                   <span>Total</span>

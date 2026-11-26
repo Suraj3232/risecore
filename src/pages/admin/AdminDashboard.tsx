@@ -31,8 +31,8 @@ export const AdminDashboard: React.FC = () => {
   const [subscribers, setSubscribers] = useState<NewsletterSubscriber[]>([]);
   const [contacts, setContacts] = useState<ContactSubmission[]>([]);
   const [settings, setSettings] = useState<StoreSettings>({
-    standardShippingFee: 49,
-    freeShippingThreshold: 499,
+    standardShippingFee: 0,
+    freeShippingThreshold: 0,
     isShippingConfigured: true,
   });
   const [loading, setLoading] = useState(true);
@@ -50,7 +50,7 @@ export const AdminDashboard: React.FC = () => {
   const [newProductForm, setNewProductForm] = useState({
     name: '',
     tagline: '',
-    price: 199,
+    price: 349,
     stock: 50,
     category: 'accessories' as Product['category'],
     description: '',
@@ -571,10 +571,10 @@ export const AdminDashboard: React.FC = () => {
                 </span>
                 <div className="flex items-baseline gap-2">
                   <span className="text-2xl font-extrabold font-mono text-dark">
-                    ₹{products.find((p) => p.id === 'risecore-phone-stand')?.price || 199}
+                    ₹{products.find((p) => p.id === 'risecore-phone-stand')?.price || 349}
                   </span>
                   <span className="text-xs text-emerald-600 font-mono font-medium">
-                    (Official ₹199 per unit)
+                    (Official ₹349 per unit • Free Delivery Included)
                   </span>
                 </div>
                 <p className="text-[11px] text-muted">

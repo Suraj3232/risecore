@@ -291,7 +291,7 @@ export const CheckoutPage: React.FC = () => {
                   <span>Shipping Address (India)</span>
                 </h2>
                 <span className="text-xs font-mono text-emerald-700 font-semibold">
-                  {shipping === 0 ? 'Free Express Shipping (Unlocked)' : 'Standard Express Shipping'}
+                  {shipping === 0 ? 'Free Express Delivery across India' : 'Standard Express Shipping'}
                 </span>
               </div>
 
@@ -489,6 +489,14 @@ export const CheckoutPage: React.FC = () => {
                   <span className="font-mono text-emerald-600 font-semibold">
                     {shipping === 0 ? 'FREE' : `₹${shipping}`}
                   </span>
+                </div>
+                <div className="flex justify-between text-muted">
+                  <span>Packaging</span>
+                  <span className="font-mono text-dark font-medium">INCLUDED</span>
+                </div>
+                <div className="flex justify-between text-muted">
+                  <span>Handling</span>
+                  <span className="font-mono text-dark font-medium">INCLUDED</span>
                 </div>
                 <div className="flex justify-between text-muted">
                   <span>GST (18% inclusive)</span>

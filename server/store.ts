@@ -7,8 +7,8 @@ const DATA_DIR = path.resolve(process.cwd(), 'server', 'data');
 const DB_FILE = path.join(DATA_DIR, 'store.json');
 
 const DEFAULT_SETTINGS: StoreSettings = {
-  standardShippingFee: 49,
-  freeShippingThreshold: 499,
+  standardShippingFee: 0,
+  freeShippingThreshold: 0,
   isShippingConfigured: true,
 };
 

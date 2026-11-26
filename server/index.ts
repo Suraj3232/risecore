@@ -153,7 +153,7 @@ app.post('/api/orders', (req: Request, res: Response) => {
       return;
     }
 
-    const unitPricePaise = Math.round(product.price * 100); // e.g. 19900 paise for ₹199
+    const unitPricePaise = Math.round(product.price * 100); // e.g. 34900 paise for ₹349
     const lineTotalPaise = unitPricePaise * qty;
     subtotalPaise += lineTotalPaise;
 
@@ -166,11 +166,15 @@ app.post('/api/orders', (req: Request, res: Response) => {
     });
   }
 
-  // Shipping calculation from authoritative store settings
+  // Shipping calculation from authoritative store settings (RiseCore stand always ships FREE)
   const settings = store.getSettings();
   const freeThresholdPaise = Math.round(settings.freeShippingThreshold * 100);
   const standardShippingPaise = Math.round(settings.standardShippingFee * 100);
-  const shippingPaise = subtotalPaise >= freeThresholdPaise ? 0 : standardShippingPaise;
+  const isStandFreeShipping = verifiedItems.every((i) => i.productId === 'risecore-phone-stand');
+  const shippingPaise =
+    isStandFreeShipping || standardShippingPaise <= 0 || subtotalPaise >= freeThresholdPaise
+      ? 0
+      : standardShippingPaise;
   const discountPaise = 0;
   const totalPaise = subtotalPaise + shippingPaise - discountPaise;
 

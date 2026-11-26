@@ -11,7 +11,6 @@ export const CartPage: React.FC = () => {
     subtotal,
     shipping,
     total,
-    freeShippingThreshold,
   } = useCart();
 
   const navigate = useNavigate();
@@ -37,7 +36,7 @@ export const CartPage: React.FC = () => {
             to="/product/risecore-travel-stand"
             className="inline-flex items-center gap-2 bg-dark text-white px-8 py-3.5 rounded-full text-sm font-semibold hover:bg-black transition-all shadow-premium"
           >
-            <span>Shop RiseCore — ₹199</span>
+            <span>Shop RiseCore — ₹349</span>
             <ArrowRight className="w-4 h-4 text-accent" />
           </Link>
         </div>
@@ -154,6 +153,14 @@ export const CartPage: React.FC = () => {
                 </span>
               </div>
               <div className="flex justify-between text-muted">
+                <span>Packaging</span>
+                <span className="font-mono text-dark font-medium">INCLUDED</span>
+              </div>
+              <div className="flex justify-between text-muted">
+                <span>Handling</span>
+                <span className="font-mono text-dark font-medium">INCLUDED</span>
+              </div>
+              <div className="flex justify-between text-muted">
                 <span>Estimated Tax (GST 18%)</span>
                 <span className="font-mono text-dark font-medium">Included</span>
               </div>
@@ -174,7 +181,7 @@ export const CartPage: React.FC = () => {
             <div className="space-y-2 pt-2 border-t border-border text-xs text-muted">
               <div className="flex items-center gap-2">
                 <Truck className="w-4 h-4 text-emerald-600" />
-                <span>Express Shipping across India (Free on ₹499+)</span>
+                <span>Free Express Delivery across India</span>
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />

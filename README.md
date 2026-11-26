@@ -24,7 +24,7 @@ Inspired by the design philosophies of **Apple, Nothing, Peak Design, and Linear
   - 6 Key Features grid (Snap-On Mounting, 15° Tilt, 360° Swivel, 78g Portability, Hands-Free, Vibration Damped)
   - 3-Step How It Works visual guide with honest compatibility advisory
   - Traditional phone holding vs. RiseCore side-by-side comparison matrix
-  - Product Purchase Card with official ₹199 price, finish selector, and quantity controls
+  - Product Purchase Card with official ₹349 price, Free Delivery badge, finish selector, and quantity controls
   - Sleeper bus lifestyle showcase (Bangalore-Mumbai, Mumbai-Goa, Delhi-Manali routes)
   - Verified commuter feedback section (strictly authentic; no fake testimonials)
   - Searchable FAQ accordion with bus vent compatibility guide
@@ -51,7 +51,7 @@ Inspired by the design philosophies of **Apple, Nothing, Peak Design, and Linear
 - **Shopping Cart (`/cart` & Drawer):**
   - Slide-in Cart Drawer accessible from any page
   - Dedicated `/cart` page with line-item management
-  - Free shipping progress bar (configurable threshold e.g. orders ₹499+ qualify for free delivery)
+  - Free shipping across India (included with every RiseCore stand order)
   - Persistent cart state in `localStorage`
 - **Checkout (`/checkout`):**
   - Indian customer address fields (State dropdown, 6-digit PIN code validation, +91 phone)
@@ -72,7 +72,7 @@ Inspired by the design philosophies of **Apple, Nothing, Peak Design, and Linear
 - Secure login (`/admin/login`) with HMAC token authentication
 - **KPI Metrics:** Total Revenue (₹), Total Orders, Active Warehouse Stock, Newsletter Subscribers
 - **Orders Management:** Filter by status (Pending, Confirmed, Processing, Shipped, Delivered, Cancelled), view customer details modal, update status in real time
-- **Product Inventory Management:** Update price (official ₹199 price, admin configurable), adjust stock levels, add new accessories to catalog
+- **Product Inventory Management:** Update price (official ₹349 price, admin configurable), adjust stock levels, add new accessories to catalog
 - **Subscribers & Inquiries:** Real-time view of customer inquiries and newsletter subscriptions
 
 ---
@@ -141,7 +141,7 @@ risecore/
     │       ├── Features.tsx        # 6 core engineering innovations
     │       ├── HowItWorks.tsx      # 3-step visual guide with compatibility warning
     │       ├── BenefitsComparison.tsx # Side-by-side comparison table
-    │       ├── ProductPurchaseCard.tsx# Direct purchase card with ₹199 price
+    │       ├── ProductPurchaseCard.tsx# Direct purchase card with ₹349 price & Free Delivery
     │       ├── LifestyleShowcase.tsx # Sleeper bus route scenarios
     │       ├── Testimonials.tsx    # Authentic commuter review component
     │       ├── FaqSection.tsx      # Interactive accordion with search filter

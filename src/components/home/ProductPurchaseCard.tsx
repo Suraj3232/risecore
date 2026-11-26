@@ -31,7 +31,7 @@ export const ProductPurchaseCard: React.FC = () => {
             Ready for your next journey?
           </h2>
           <p className="text-base sm:text-lg text-muted mt-3">
-            Order your RiseCore phone stand directly at our official ₹199 price.
+            Order your RiseCore phone stand directly at our official ₹349 price with Free Delivery.
           </p>
         </div>
 
@@ -66,14 +66,18 @@ export const ProductPurchaseCard: React.FC = () => {
                 {product.name}
               </h3>
 
-              <div className="mt-3 flex items-baseline gap-3">
+              <div className="mt-3 flex flex-wrap items-center gap-3">
                 <span className="text-3xl font-extrabold text-dark font-mono">
                   ₹{product.price}
                 </span>
-                <span className="text-xs text-muted">
-                  Inclusive of all taxes • Shipping calculated at checkout (Free on ₹499+)
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                  <Truck className="w-3.5 h-3.5" />
+                  Free Delivery
                 </span>
               </div>
+              <span className="text-xs text-muted block mt-1.5">
+                Inclusive of all taxes, packaging & handling • Free Express Delivery across India
+              </span>
 
               <p className="text-xs sm:text-sm text-muted mt-4 leading-relaxed">
                 Precision-engineered travel mount with ~15° recline bias, 360° swivel, and silicone vibration damping.

@@ -139,13 +139,19 @@ export const ProductPage: React.FC = () => {
               </p>
 
               {/* Price */}
-              <div className="mt-5 p-4 rounded-2xl bg-surface border border-border flex items-baseline justify-between">
+              <div className="mt-5 p-4 rounded-2xl bg-surface border border-border flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <span className="text-3xl sm:text-4xl font-extrabold text-dark font-mono">
-                    ₹{product.price}
-                  </span>
-                  <span className="text-xs text-muted block mt-0.5">
-                    Includes GST • Shipping calculated at checkout (Free on orders ₹499+)
+                  <div className="flex items-center gap-3">
+                    <span className="text-3xl sm:text-4xl font-extrabold text-dark font-mono">
+                      ₹{product.price}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                      <Truck className="w-3.5 h-3.5" />
+                      Free Delivery
+                    </span>
+                  </div>
+                  <span className="text-xs text-muted block mt-1">
+                    Includes GST, packaging & handling • Free Express Delivery across India
                   </span>
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
@@ -395,7 +401,12 @@ export const ProductPage: React.FC = () => {
                 <h4 className="text-sm font-bold text-dark truncate max-w-[200px] sm:max-w-xs">
                   {product.name}
                 </h4>
-                <span className="text-xs font-mono font-bold text-dark">₹{product.price}</span>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-mono font-bold text-dark">₹{product.price}</span>
+                  <span className="text-[10px] font-mono font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                    Free Delivery
+                  </span>
+                </div>
               </div>
             </div>
 

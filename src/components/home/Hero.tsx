@@ -23,7 +23,9 @@ export const Hero: React.FC = () => {
             <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
             <span>BUILT FOR INDIAN SLEEPER BUSES</span>
             <span className="text-zinc-500">•</span>
-            <span className="text-zinc-300">₹199</span>
+            <span className="text-zinc-300">₹349</span>
+            <span className="text-zinc-500">•</span>
+            <span className="text-accent">Free Delivery</span>
           </div>
         </div>
 
@@ -47,7 +49,7 @@ export const Hero: React.FC = () => {
               onClick={() => addToCart(primaryProduct, 1)}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-dark text-white px-8 py-4 rounded-full text-base font-semibold hover:bg-black transition-all shadow-premium hover:shadow-elevated group"
             >
-              <span>Shop RiseCore — ₹199</span>
+              <span>Shop RiseCore — ₹349</span>
               <ArrowRight className="w-4 h-4 text-accent group-hover:translate-x-1 transition-transform" />
             </button>
 
@@ -63,7 +65,7 @@ export const Hero: React.FC = () => {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-y-2 gap-x-6 text-xs text-muted font-mono">
             <span className="inline-flex items-center gap-1.5">
               <Check className="w-3.5 h-3.5 text-emerald-600" />
-              Express Delivery in India (Free on ₹499+)
+              Free Express Delivery across India
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Check className="w-3.5 h-3.5 text-emerald-600" />
