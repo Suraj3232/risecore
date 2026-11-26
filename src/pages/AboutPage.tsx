@@ -79,7 +79,7 @@ export const AboutPage: React.FC = () => {
               Pocketable Form Factor
             </h3>
             <p className="text-xs sm:text-sm text-muted leading-relaxed">
-              Travel hardware must disappear into your pocket. RiseCore folds down flat to 78 grams so you never hesitate to bring it along.
+              Travel hardware must disappear into your pocket. RiseCore folds down flat to approximately 175 grams so you never hesitate to bring it along.
             </p>
           </div>
         </div>

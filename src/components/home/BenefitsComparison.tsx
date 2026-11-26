@@ -36,7 +36,7 @@ const COMPARISONS: ComparisonRow[] = [
   {
     aspect: 'Portability',
     traditional: 'Heavy bulky desk stands or bendy goose-neck arms take huge bag space.',
-    risecore: 'Ultra-light 78g foldable pocket profile designed specifically for frequent travel.',
+    risecore: 'Compact ~175g foldable pocket profile designed specifically for frequent travel.',
   },
 ];
 

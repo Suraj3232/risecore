@@ -84,7 +84,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       },
     ],
     specifications: [
-      { label: 'Weight', value: '78 grams (Ultra-lightweight travel profile)' },
+      { label: 'Weight', value: 'Approx. 175 grams (Compact travel profile)' },
       { label: 'Folded Dimensions', value: '112 mm × 54 mm × 38 mm' },
       { label: 'Supported Phone Width', value: '62 mm – 88 mm (supports standard and Plus/Max phones with case)' },
       { label: 'Mounting Clamp Depth', value: 'Supports slat thicknesses up to 18 mm (vent aperture depth 12–28 mm)' },

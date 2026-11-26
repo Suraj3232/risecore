@@ -44,7 +44,7 @@ const FEATURES: FeatureItem[] = [
     title: 'Compact & Portable',
     subtitle: 'Pocket-sized travel profile',
     description: 'Folds flat down into an ultra-slim 112mm profile. Easily slips into your jeans pocket, jacket pouch, or backpack side sleeve.',
-    metric: '78 grams total weight',
+    metric: 'Approx. 175 grams',
   },
   {
     icon: Tv,

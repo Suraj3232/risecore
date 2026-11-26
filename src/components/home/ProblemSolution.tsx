@@ -120,7 +120,7 @@ export const ProblemSolution: React.FC = () => {
 
             <div className="mt-8 pt-4 border-t border-white/10 text-xs font-mono text-zinc-400 flex items-center justify-between relative z-10">
               <span>Setup time: Under 15 seconds</span>
-              <span className="text-accent font-semibold">Weight: 78g</span>
+              <span className="text-accent font-semibold">Weight: ~175g</span>
             </div>
           </div>
         </div>

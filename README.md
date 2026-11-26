@@ -21,7 +21,7 @@ Inspired by the design philosophies of **Apple, Nothing, Peak Design, and Linear
   - Cinematic dark hero section with interactive 3D render and 15° recline angle indicator
   - "Long journeys deserve better" Problem vs. Solution contrast cards
   - Precision Product Showcase with 6-angle interactive gallery and zoom modal
-  - 6 Key Features grid (Snap-On Mounting, 15° Tilt, 360° Swivel, 78g Portability, Hands-Free, Vibration Damped)
+  - 6 Key Features grid (Snap-On Mounting, 15° Tilt, 360° Swivel, ~175g Portability, Hands-Free, Vibration Damped)
   - 3-Step How It Works visual guide with honest compatibility advisory
   - Traditional phone holding vs. RiseCore side-by-side comparison matrix
   - Product Purchase Card with official ₹349 price, Free Delivery badge, finish selector, and quantity controls
