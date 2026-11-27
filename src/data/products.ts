@@ -1,4 +1,4 @@
-import { Product } from '../types';
+import type { Product } from '../types/index.js';
 
 export const INITIAL_PRODUCTS: Product[] = [
   {

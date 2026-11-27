@@ -1,28 +1,28 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { CartProvider } from './context/CartContext';
-import { AuthProvider } from './context/AuthContext';
-import { AnnouncementBar } from './components/layout/AnnouncementBar';
-import { Navbar } from './components/layout/Navbar';
-import { Footer } from './components/layout/Footer';
-import { CartDrawer } from './components/cart/CartDrawer';
+import { CartProvider } from './context/CartContext.js';
+import { AuthProvider } from './context/AuthContext.js';
+import { AnnouncementBar } from './components/layout/AnnouncementBar.js';
+import { Navbar } from './components/layout/Navbar.js';
+import { Footer } from './components/layout/Footer.js';
+import { CartDrawer } from './components/cart/CartDrawer.js';
 
 // Pages
-import { HomePage } from './pages/HomePage';
-import { ProductPage } from './pages/ProductPage';
-import { ShopPage } from './pages/ShopPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { CartPage } from './pages/CartPage';
-import { CheckoutPage } from './pages/CheckoutPage';
-import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
-import { FaqPage } from './pages/FaqPage';
-import { ShippingReturnsPage } from './pages/ShippingReturnsPage';
-import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
-import { TermsPage } from './pages/TermsPage';
-import { AdminDashboard } from './pages/admin/AdminDashboard';
-import { AdminLogin } from './pages/admin/AdminLogin';
-import { AuthPage } from './pages/AuthPage';
+import { HomePage } from './pages/HomePage.js';
+import { ProductPage } from './pages/ProductPage.js';
+import { ShopPage } from './pages/ShopPage.js';
+import { AboutPage } from './pages/AboutPage.js';
+import { ContactPage } from './pages/ContactPage.js';
+import { CartPage } from './pages/CartPage.js';
+import { CheckoutPage } from './pages/CheckoutPage.js';
+import { OrderConfirmationPage } from './pages/OrderConfirmationPage.js';
+import { FaqPage } from './pages/FaqPage.js';
+import { ShippingReturnsPage } from './pages/ShippingReturnsPage.js';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage.js';
+import { TermsPage } from './pages/TermsPage.js';
+import { AdminDashboard } from './pages/admin/AdminDashboard.js';
+import { AdminLogin } from './pages/admin/AdminLogin.js';
+import { AuthPage } from './pages/AuthPage.js';
 
 export const App: React.FC = () => {
   return (

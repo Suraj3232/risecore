@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import {
+import type {
   Product,
   Order,
   NewsletterSubscriber,
@@ -9,9 +9,9 @@ import {
   StoreSettings,
   UserProfile,
   UserRole,
-} from '../src/types';
-import { INITIAL_PRODUCTS } from '../src/data/products';
-import { supabaseAdmin, isSupabaseAdminConfigured } from './supabase';
+} from '../src/types/index.js';
+import { INITIAL_PRODUCTS } from '../src/data/products.js';
+import { supabaseAdmin, isSupabaseAdminConfigured } from './supabase.js';
 
 const DATA_DIR = path.resolve(process.cwd(), 'server', 'data');
 const DB_FILE = path.join(DATA_DIR, 'store.json');
@@ -179,7 +179,7 @@ class Store {
   private data: DatabaseSchema;
 
   constructor() {
-    this.data = this.loadLocal();
+    this.data = isSupabaseAdminConfigured ? DEFAULT_DB : this.loadLocal();
   }
 
   private ensureDirectory() {
@@ -228,14 +228,22 @@ class Store {
 
   async getProductById(idOrSlug: string): Promise<Product | undefined> {
     if (isSupabaseAdminConfigured && supabaseAdmin) {
-      const { data, error } = await supabaseAdmin
+      const { data: byId, error: idErr } = await supabaseAdmin
         .from('products')
         .select('*')
-        .or(`id.eq.${idOrSlug},slug.eq.${idOrSlug}`)
-        .limit(1)
+        .eq('id', idOrSlug)
         .maybeSingle();
-      if (error) throw new Error(error.message);
-      if (data) return mapProductFromDb(data);
+      if (idErr) throw new Error(idErr.message);
+      if (byId) return mapProductFromDb(byId);
+
+      const { data: bySlug, error: slugErr } = await supabaseAdmin
+        .from('products')
+        .select('*')
+        .eq('slug', idOrSlug)
+        .maybeSingle();
+      if (slugErr) throw new Error(slugErr.message);
+      if (bySlug) return mapProductFromDb(bySlug);
+      return undefined;
     }
     return this.data.products.find((p) => p.id === idOrSlug || p.slug === idOrSlug);
   }

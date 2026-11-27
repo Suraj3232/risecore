@@ -125,8 +125,17 @@ export const apiService = {
     });
 
     if (!res.ok) {
-      const err = await res.json().catch(() => ({ message: 'Failed to create order' }));
-      throw new Error(err.message || 'Failed to place order');
+      const rawText = await res.text().catch(() => '');
+      let parsedMsg = '';
+      try {
+        const parsed = JSON.parse(rawText);
+        parsedMsg = parsed?.message || parsed?.error || '';
+      } catch {
+        // Non-JSON error (e.g. HTTP 404/500 gateway error)
+      }
+      throw new Error(
+        parsedMsg || `Order request failed (HTTP ${res.status}). Please try again or contact support.`
+      );
     }
 
     return await res.json();

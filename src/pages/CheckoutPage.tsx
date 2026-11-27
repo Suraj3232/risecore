@@ -5,6 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { CustomerDetails, PaymentMethod } from '../types';
 import { apiService } from '../services/api';
+import { supabase } from '../lib/supabase';
 
 const INDIAN_STATES = [
   'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat',
@@ -181,6 +182,15 @@ export const CheckoutPage: React.FC = () => {
     setErrorMsg(null);
 
     try {
+      // Ensure we send a fresh valid Supabase access token
+      let accessToken = user?.token;
+      if (supabase) {
+        const { data } = await supabase.auth.getSession();
+        if (data.session?.access_token) {
+          accessToken = data.session.access_token;
+        }
+      }
+
       // 1. Create Order Record in Backend
       const orderPayload = {
         customer,
@@ -198,7 +208,7 @@ export const CheckoutPage: React.FC = () => {
         paymentMethod,
       };
 
-      const createdOrder = await apiService.createOrder(orderPayload, user?.token);
+      const createdOrder = await apiService.createOrder(orderPayload, accessToken);
 
       // 2. Handle Payment Flow
       if (paymentMethod === 'cod') {
@@ -213,7 +223,7 @@ export const CheckoutPage: React.FC = () => {
         createdOrder.total,
         createdOrder.id,
         createdOrder.id,
-        user?.token
+        accessToken
       );
 
       // Check if Razorpay JS SDK is loaded and we are in test mode or live mode
@@ -245,7 +255,7 @@ export const CheckoutPage: React.FC = () => {
                   razorpay_signature: response.razorpay_signature,
                   orderId: createdOrder.id,
                 },
-                user?.token
+                accessToken
               );
 
               clearCart();
@@ -278,7 +288,7 @@ export const CheckoutPage: React.FC = () => {
                 razorpay_signature: 'test_mode_simulated_sha256_signature',
                 orderId: createdOrder.id,
               },
-              user?.token
+              accessToken
             );
 
             clearCart();

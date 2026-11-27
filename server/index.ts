@@ -2,9 +2,9 @@ import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import crypto from 'crypto';
 import dotenv from 'dotenv';
-import { store } from './store';
-import { Order, Product, UserRole } from '../src/types';
-import { supabaseAdmin, isSupabaseAdminConfigured } from './supabase';
+import { store } from './store.js';
+import type { Order, Product, UserRole } from '../src/types/index.js';
+import { supabaseAdmin, isSupabaseAdminConfigured } from './supabase.js';
 
 dotenv.config();
 
@@ -15,10 +15,10 @@ const PORT = process.env.PORT || 5000;
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 
-// Razorpay Credentials (from environment or test-mode fallback)
-const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || 'rzp_test_risecore_demo2026';
-const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || 'risecore_secret_demo2026_key';
-const IS_PRODUCTION_RAZORPAY = !!(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET);
+// Razorpay Credentials (configured strictly via environment variables when ready)
+const RAZORPAY_KEY_ID = (process.env.RAZORPAY_KEY_ID || '').trim();
+const RAZORPAY_KEY_SECRET = (process.env.RAZORPAY_KEY_SECRET || '').trim();
+const IS_PRODUCTION_RAZORPAY = Boolean(RAZORPAY_KEY_ID && RAZORPAY_KEY_SECRET);
 
 // Legacy Admin Migration Flag (kept only while migrating to Supabase Auth)
 const ENABLE_LEGACY_ADMIN = process.env.ENABLE_LEGACY_ADMIN === 'true';
@@ -111,6 +111,13 @@ const requireAuth = async (req: AuthRequest, res: Response, next: NextFunction):
     if (legacyUser) {
       req.authUser = legacyUser;
       next();
+      return;
+    }
+
+    if (!isSupabaseAdminConfigured && (process.env.VERCEL || process.env.NODE_ENV === 'production')) {
+      res.status(503).json({
+        message: 'Server configuration incomplete: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required.',
+      });
       return;
     }
 

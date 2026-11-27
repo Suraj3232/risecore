@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
-import { supabaseAdmin, isSupabaseAdminConfigured } from '../server/supabase';
+import { supabaseAdmin, isSupabaseAdminConfigured } from '../server/supabase.js';
 
 dotenv.config();
 
