@@ -56,6 +56,7 @@ export type OrderStatus = 'pending' | 'confirmed' | 'processing' | 'shipped' | '
 export interface Order {
   id: string;
   orderNumber: string;
+  userId?: string | null;
   customer: CustomerDetails;
   items: {
     productId: string;
@@ -116,4 +117,15 @@ export interface ContactSubmission {
   createdAt: string;
   status: 'new' | 'replied' | 'archived';
 }
+
+export type UserRole = 'customer' | 'admin';
+
+export interface UserProfile {
+  id: string;
+  email: string;
+  role: UserRole;
+  createdAt: string;
+  updatedAt: string;
+}
+
 

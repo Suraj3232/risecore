@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ShieldCheck, Lock, CreditCard, Banknote, Truck, AlertCircle, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { useNavigate, Link } from 'react-router-dom';
+import { ShieldCheck, Lock, CreditCard, Banknote, AlertCircle, ArrowLeft, User, ArrowRight } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 import { CustomerDetails, PaymentMethod } from '../types';
 import { apiService } from '../services/api';
 
@@ -21,6 +22,7 @@ declare global {
 
 export const CheckoutPage: React.FC = () => {
   const { items, subtotal, shipping, total, clearCart } = useCart();
+  const { user, isAuthenticated, authLoading } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -29,7 +31,7 @@ export const CheckoutPage: React.FC = () => {
 
   const [customer, setCustomer] = useState<CustomerDetails>({
     fullName: '',
-    email: '',
+    email: user?.email || '',
     phone: '',
     address: '',
     apartment: '',
@@ -38,6 +40,12 @@ export const CheckoutPage: React.FC = () => {
     pinCode: '',
     notes: '',
   });
+
+  useEffect(() => {
+    if (user?.email) {
+      setCustomer((prev) => (prev.email ? prev : { ...prev, email: user.email }));
+    }
+  }, [user?.email]);
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('razorpay');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -55,6 +63,77 @@ export const CheckoutPage: React.FC = () => {
           >
             Go to Shop
           </button>
+        </div>
+      </main>
+    );
+  }
+
+  if (authLoading) {
+    return (
+      <main className="py-24 bg-background min-h-[60vh] flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-dark border-t-accent rounded-full animate-spin" />
+      </main>
+    );
+  }
+
+  // Prompt unauthenticated visitors to sign in or register before checkout
+  if (!isAuthenticated) {
+    return (
+      <main className="py-16 bg-background min-h-[75vh] flex items-center justify-center px-4">
+        <div className="max-w-lg w-full bg-surface rounded-3xl p-8 border border-border shadow-premium space-y-6">
+          <div className="text-center space-y-2">
+            <div className="w-12 h-12 rounded-2xl bg-dark text-white flex items-center justify-center mx-auto mb-3 shadow-sm">
+              <User className="w-6 h-6 text-accent" />
+            </div>
+            <h1 className="text-2xl font-extrabold text-dark font-sans tracking-tight">
+              Sign In to Complete Checkout
+            </h1>
+            <p className="text-xs sm:text-sm text-muted leading-relaxed">
+              Log in or create a free RiseCore customer account so your order and tracking updates are securely linked to your profile. Your cart items are saved.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-surface-elevated border border-border space-y-2 text-xs">
+            <div className="flex justify-between text-muted">
+              <span>Cart Total ({items.reduce((s, i) => s + i.quantity, 0)} unit{items.reduce((s, i) => s + i.quantity, 0) === 1 ? '' : 's'})</span>
+              <strong className="font-mono text-dark">₹{subtotal}</strong>
+            </div>
+            <div className="flex justify-between text-muted">
+              <span>Shipping</span>
+              <span className="font-mono text-emerald-600 font-semibold">FREE</span>
+            </div>
+            <div className="flex justify-between text-muted">
+              <span>Packaging & Handling</span>
+              <span className="font-mono text-dark">INCLUDED</span>
+            </div>
+            <div className="flex justify-between font-bold text-dark pt-2 border-t border-border text-sm">
+              <span>Total Payable</span>
+              <span className="font-mono">₹{total}</span>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <Link
+              to="/login?redirect=/checkout"
+              className="w-full flex items-center justify-center gap-2 bg-dark text-white py-3.5 rounded-xl font-semibold text-sm hover:bg-black transition-colors shadow-sm"
+            >
+              <span>Login to Checkout</span>
+              <ArrowRight className="w-4 h-4 text-accent" />
+            </Link>
+
+            <Link
+              to="/register?redirect=/checkout"
+              className="w-full flex items-center justify-center gap-2 bg-surface border-2 border-dark text-dark py-3 rounded-xl font-semibold text-sm hover:bg-black/5 transition-colors"
+            >
+              <span>Create Customer Account</span>
+            </Link>
+          </div>
+
+          <div className="text-center pt-1">
+            <Link to="/cart" className="text-xs font-mono text-muted hover:text-dark underline">
+              &larr; Return to Cart
+            </Link>
+          </div>
         </div>
       </main>
     );
@@ -119,7 +198,7 @@ export const CheckoutPage: React.FC = () => {
         paymentMethod,
       };
 
-      const createdOrder = await apiService.createOrder(orderPayload);
+      const createdOrder = await apiService.createOrder(orderPayload, user?.token);
 
       // 2. Handle Payment Flow
       if (paymentMethod === 'cod') {
@@ -130,7 +209,12 @@ export const CheckoutPage: React.FC = () => {
       }
 
       // Online Payment via Razorpay (amount verified by backend order record)
-      const rzpOrder = await apiService.createRazorpayOrder(createdOrder.total, createdOrder.id, createdOrder.id);
+      const rzpOrder = await apiService.createRazorpayOrder(
+        createdOrder.total,
+        createdOrder.id,
+        createdOrder.id,
+        user?.token
+      );
 
       // Check if Razorpay JS SDK is loaded and we are in test mode or live mode
       if (window.Razorpay && !rzpOrder.isTestMode) {
@@ -154,12 +238,15 @@ export const CheckoutPage: React.FC = () => {
           handler: async (response: any) => {
             try {
               // Cryptographic server-side verification
-              await apiService.verifyRazorpayPayment({
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature,
-                orderId: createdOrder.id,
-              });
+              await apiService.verifyRazorpayPayment(
+                {
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature,
+                  orderId: createdOrder.id,
+                },
+                user?.token
+              );
 
               clearCart();
               navigate(`/order-confirmation/${createdOrder.id}`);
@@ -184,12 +271,15 @@ export const CheckoutPage: React.FC = () => {
         // simulate a secure test signature verification so the flow is 100% testable.
         setTimeout(async () => {
           try {
-            await apiService.verifyRazorpayPayment({
-              razorpay_order_id: rzpOrder.id,
-              razorpay_payment_id: `pay_test_${Date.now()}`,
-              razorpay_signature: 'test_mode_simulated_sha256_signature',
-              orderId: createdOrder.id,
-            });
+            await apiService.verifyRazorpayPayment(
+              {
+                razorpay_order_id: rzpOrder.id,
+                razorpay_payment_id: `pay_test_${Date.now()}`,
+                razorpay_signature: 'test_mode_simulated_sha256_signature',
+                orderId: createdOrder.id,
+              },
+              user?.token
+            );
 
             clearCart();
             navigate(`/order-confirmation/${createdOrder.id}`);

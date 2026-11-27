@@ -3,11 +3,15 @@ import { useParams, Link } from 'react-router-dom';
 import { CheckCircle2, Package, Truck, Printer, ArrowRight, ShieldCheck, Clock } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Order } from '../types';
+import { apiUrl } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 export const OrderConfirmationPage: React.FC = () => {
   const { orderId } = useParams<{ orderId: string }>();
+  const { user, authLoading } = useAuth();
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
+  const [accessDenied, setAccessDenied] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -23,14 +27,23 @@ export const OrderConfirmationPage: React.FC = () => {
     } catch (e) {
       // Ignore if canvas-confetti is not available
     }
+  }, [orderId]);
 
-    // Fetch order details from backend
+  useEffect(() => {
+    if (authLoading) return;
+
     const fetchOrder = async () => {
       try {
-        const res = await fetch(`/api/orders/${orderId}`);
+        const headers: Record<string, string> = {};
+        if (user?.token) {
+          headers.Authorization = `Bearer ${user.token}`;
+        }
+        const res = await fetch(apiUrl(`/orders/${orderId}`), { headers });
         if (res.ok) {
           const data = await res.json();
           setOrder(data);
+        } else if (res.status === 401 || res.status === 403) {
+          setAccessDenied(true);
         }
       } catch (err) {
         console.error('Failed to fetch order', err);
@@ -39,19 +52,47 @@ export const OrderConfirmationPage: React.FC = () => {
       }
     };
 
-    fetchOrder();
-  }, [orderId]);
+    void fetchOrder();
+  }, [orderId, authLoading, user?.token]);
 
   const handlePrint = () => {
     window.print();
   };
 
-  if (loading) {
+  if (loading || authLoading) {
     return (
       <main className="py-24 bg-background min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="w-10 h-10 border-4 border-dark border-t-accent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-xs font-mono text-muted">Retrieving order details...</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (accessDenied) {
+    return (
+      <main className="py-24 bg-background min-h-[70vh] flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-surface rounded-3xl p-8 border border-border shadow-premium text-center space-y-4">
+          <ShieldCheck className="w-10 h-10 text-dark mx-auto" />
+          <h1 className="text-xl font-extrabold text-dark font-sans">Sign In to View Order Receipt</h1>
+          <p className="text-xs text-muted leading-relaxed">
+            Order receipts are private to the customer who placed the order. Please sign in with the account used at checkout.
+          </p>
+          <div className="flex items-center justify-center gap-3 pt-2">
+            <Link
+              to={`/login?redirect=/order-confirmation/${orderId}`}
+              className="px-6 py-2.5 rounded-xl bg-dark text-white text-xs font-semibold hover:bg-black"
+            >
+              Sign In
+            </Link>
+            <Link
+              to="/account"
+              className="px-5 py-2.5 rounded-xl border border-border text-dark text-xs font-semibold hover:bg-black/5"
+            >
+              My Account
+            </Link>
+          </div>
         </div>
       </main>
     );
@@ -131,16 +172,14 @@ export const OrderConfirmationPage: React.FC = () => {
                 return (
                   <div key={step} className="flex flex-col items-center text-center">
                     <div
-                      className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold mb-2 transition-all ${
-                        isPassed ? 'bg-dark text-white' : 'bg-surface-elevated text-zinc-400 border border-border'
-                      }`}
+                      className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold mb-2 transition-all ${isPassed ? 'bg-dark text-white' : 'bg-surface-elevated text-zinc-400 border border-border'
+                        }`}
                     >
                       {idx + 1}
                     </div>
                     <span
-                      className={`text-[10px] sm:text-xs font-medium font-sans ${
-                        isPassed ? 'text-dark font-semibold' : 'text-zinc-400'
-                      }`}
+                      className={`text-[10px] sm:text-xs font-medium font-sans ${isPassed ? 'text-dark font-semibold' : 'text-zinc-400'
+                        }`}
                     >
                       {step}
                     </span>

@@ -22,6 +22,7 @@ import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
 import { AdminDashboard } from './pages/admin/AdminDashboard';
 import { AdminLogin } from './pages/admin/AdminLogin';
+import { AuthPage } from './pages/AuthPage';
 
 export const App: React.FC = () => {
   return (
@@ -47,6 +48,9 @@ export const App: React.FC = () => {
                 <Route path="/shipping-returns" element={<ShippingReturnsPage />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
                 <Route path="/terms" element={<TermsPage />} />
+                <Route path="/login" element={<AuthPage />} />
+                <Route path="/register" element={<AuthPage />} />
+                <Route path="/account" element={<AuthPage />} />
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/admin/login" element={<AdminLogin />} />
               </Routes>

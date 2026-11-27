@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ShoppingBag, Search, Menu, X, User, ShieldCheck } from 'lucide-react';
+import { ShoppingBag, Search, Menu, X, User, ShieldCheck, LogOut } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 
@@ -10,7 +10,7 @@ export const Navbar: React.FC = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const { itemCount, openCart } = useCart();
-  const { isAdmin } = useAuth();
+  const { user, isAuthenticated, isAdmin, signOut } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -103,12 +103,59 @@ export const Navbar: React.FC = () => {
               <Search className="w-5 h-5" />
             </button>
 
-            {/* Admin / Account Shortcut */}
+            {/* Account, Login / Register, & Logout Navigation */}
+            {isAuthenticated ? (
+              <div className="hidden sm:flex items-center gap-1.5">
+                <Link
+                  to="/account"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-dark hover:bg-black/5 border border-border transition-colors"
+                  title={`Signed in as ${user?.email}`}
+                >
+                  <User className="w-3.5 h-3.5" />
+                  <span>My Account</span>
+                </Link>
+                {isAdmin && (
+                  <Link
+                    to="/admin"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors"
+                    title="Open Admin Console"
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Admin</span>
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  onClick={() => void signOut()}
+                  className="p-2 text-muted hover:text-rose-600 hover:bg-rose-50 rounded-full transition-colors"
+                  title="Logout"
+                  aria-label="Logout"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              </div>
+            ) : (
+              <div className="hidden sm:flex items-center gap-1.5">
+                <Link
+                  to="/login"
+                  className="px-3 py-1.5 rounded-full text-xs font-medium text-dark hover:bg-black/5 transition-colors"
+                >
+                  Login
+                </Link>
+                <Link
+                  to="/register"
+                  className="px-3 py-1.5 rounded-full text-xs font-semibold border border-border bg-surface text-dark hover:border-dark transition-colors"
+                >
+                  Register
+                </Link>
+              </div>
+            )}
+
+            {/* Mobile Account Icon */}
             <Link
-              to={isAdmin ? '/admin' : '/admin/login'}
-              className="p-2 text-dark/70 hover:text-dark hover:bg-black/5 rounded-full transition-colors relative"
-              title={isAdmin ? 'Admin Dashboard' : 'Admin Login'}
-              aria-label="Account / Admin"
+              to={isAuthenticated ? '/account' : '/login'}
+              className="sm:hidden p-2 text-dark/70 hover:text-dark hover:bg-black/5 rounded-full transition-colors"
+              aria-label={isAuthenticated ? 'My Account' : 'Login'}
             >
               {isAdmin ? (
                 <ShieldCheck className="w-5 h-5 text-emerald-600" />
@@ -155,13 +202,52 @@ export const Navbar: React.FC = () => {
                 <span className="text-muted text-sm font-mono">&rarr;</span>
               </Link>
             ))}
-            <Link
-              to="/admin/login"
-              className="text-muted hover:text-dark transition-colors flex items-center justify-between pt-2 text-sm font-mono"
-            >
-              <span>{isAdmin ? 'Admin Console' : 'Admin Sign In'}</span>
-              <ShieldCheck className="w-4 h-4" />
-            </Link>
+            {isAuthenticated ? (
+              <>
+                <Link
+                  to="/account"
+                  className="text-dark hover:text-accent transition-colors flex items-center justify-between pt-2 text-sm font-mono"
+                >
+                  <span>My Account ({user?.email})</span>
+                  <User className="w-4 h-4" />
+                </Link>
+                {isAdmin && (
+                  <Link
+                    to="/admin"
+                    className="text-emerald-700 hover:underline transition-colors flex items-center justify-between text-sm font-mono font-semibold"
+                  >
+                    <span>Admin Console</span>
+                    <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    void signOut();
+                    setMobileMenuOpen(false);
+                  }}
+                  className="text-left text-rose-600 hover:text-rose-700 transition-colors text-xs font-mono flex items-center gap-1.5"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Logout</span>
+                </button>
+              </>
+            ) : (
+              <div className="flex items-center gap-3 pt-2">
+                <Link
+                  to="/login"
+                  className="flex-1 text-center py-2.5 rounded-xl border border-border bg-surface text-dark text-sm font-semibold"
+                >
+                  Login
+                </Link>
+                <Link
+                  to="/register"
+                  className="flex-1 text-center py-2.5 rounded-xl bg-dark text-white text-sm font-semibold"
+                >
+                  Register
+                </Link>
+              </div>
+            )}
           </nav>
 
           <div className="mt-auto pt-8 border-t border-border">

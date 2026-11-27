@@ -121,11 +121,10 @@ export const ProductPage: React.FC = () => {
                 <button
                   key={img.id}
                   onClick={() => setSelectedImageIndex(idx)}
-                  className={`bg-dark rounded-xl p-1.5 aspect-square border-2 transition-all flex items-center justify-center ${
-                    idx === selectedImageIndex
-                      ? 'border-accent ring-2 ring-accent/30'
-                      : 'border-border opacity-70 hover:opacity-100'
-                  }`}
+                  className={`bg-dark rounded-xl p-1.5 aspect-square border-2 transition-all flex items-center justify-center ${idx === selectedImageIndex
+                    ? 'border-accent ring-2 ring-accent/30'
+                    : 'border-border opacity-70 hover:opacity-100'
+                    }`}
                 >
                   <img src={img.url} alt={img.alt} className="w-full h-full object-contain" />
                 </button>
@@ -260,41 +259,37 @@ export const ProductPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2 border-b border-border pb-4 mb-8">
             <button
               onClick={() => setActiveTab('specs')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
-                activeTab === 'specs'
-                  ? 'bg-dark text-white shadow-sm'
-                  : 'text-muted hover:text-dark hover:bg-black/5'
-              }`}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${activeTab === 'specs'
+                ? 'bg-dark text-white shadow-sm'
+                : 'text-muted hover:text-dark hover:bg-black/5'
+                }`}
             >
               Specifications
             </button>
             <button
               onClick={() => setActiveTab('compatibility')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
-                activeTab === 'compatibility'
-                  ? 'bg-dark text-white shadow-sm'
-                  : 'text-muted hover:text-dark hover:bg-black/5'
-              }`}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${activeTab === 'compatibility'
+                ? 'bg-dark text-white shadow-sm'
+                : 'text-muted hover:text-dark hover:bg-black/5'
+                }`}
             >
               Bus Compatibility Guide
             </button>
             <button
               onClick={() => setActiveTab('inTheBox')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
-                activeTab === 'inTheBox'
-                  ? 'bg-dark text-white shadow-sm'
-                  : 'text-muted hover:text-dark hover:bg-black/5'
-              }`}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${activeTab === 'inTheBox'
+                ? 'bg-dark text-white shadow-sm'
+                : 'text-muted hover:text-dark hover:bg-black/5'
+                }`}
             >
               What's in the Box
             </button>
             <button
               onClick={() => setActiveTab('installation')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
-                activeTab === 'installation'
-                  ? 'bg-dark text-white shadow-sm'
-                  : 'text-muted hover:text-dark hover:bg-black/5'
-              }`}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${activeTab === 'installation'
+                ? 'bg-dark text-white shadow-sm'
+                : 'text-muted hover:text-dark hover:bg-black/5'
+                }`}
             >
               Installation Steps
             </button>
